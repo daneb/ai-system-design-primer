@@ -23,4 +23,8 @@ exclude = [
   '^https://([a-z-]+\.)?hal\.science/',
   # EUR-Lex answers checkers with 202 Accepted (it queues the request) instead of the page.
   '^https://eur-lex\.europa\.eu/',
+  # NeurIPS proceedings are stable but the host intermittently times out from CI runners.
+  '^https://(papers\.nips|proceedings\.neurips)\.cc/',
+  # This AWS Prescriptive Guidance page answered 404 to one scheduled CI run and 200 to every manual request.
+  '^https://docs\.aws\.amazon\.com/prescriptive-guidance/latest/agentic-ai-serverless/orchestration-models\.html$',
 ]
