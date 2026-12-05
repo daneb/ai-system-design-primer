@@ -16,6 +16,8 @@ frontier that must be dated and rewritten on a schedule. The hard part is stayin
 - **26 deep dives, 31 labs (17 with charts), 54 diagrams, 8 ADRs**, and a flashcard deck exported as
   TSV and as an Anki package.
 - **CI** checks front matter, review dates, the README, diagrams, links, flashcards and every lab.
+- **Since the first release (2026-12-05):** 3.19 Agent harness and 4.9 Design a software factory added as drafts,
+  with Lab 4.9; 3.9 extended with agent definitions and the agency spectrum. 26 claims now open.
 
 ## Definition of done for a section
 
@@ -93,10 +95,12 @@ last. Each section followed the definition of done above.
 - [x] **3.9** Workflows and agents — published
 - [x] **3.10** Multi-agent topologies and protocols (MCP, A2A)
 - [x] **3.11** Agent memory — published (1 open item)
+- [ ] **3.19** Agent harness — draft, added 2026-12-05 (2 open items)
 - [x] **3.16** Observability — published (1 open item)
 - [x] **4.4** Design a regulated document-review assistant — published (1 open item)
 - [x] **4.5** Design a customer-support agent — published (1 open item)
 - [x] **4.6** Design a coding agent platform — published (1 open item)
+- [ ] **4.9** Design a software factory — draft, added 2026-12-05, with Lab 4.9 (2 open items)
 
 ### Phase 4: Cross-cutting appendices
 
@@ -128,10 +132,10 @@ below has one of four kinds, which says what it takes to clear it:
 
 | Kind | Meaning | To clear it | Open |
 |---|---|---|---|
-| Second-hand | Known only from a blog, summary, search snippet, aggregator or vendor claim | Find and read the primary source | 7 |
-| Source not read | The primary source exists, but the relevant part hasn't been read in full | Read it | 7 |
-| Not researched | Nobody has looked yet, often a cloud-mapping cell or a newer development | Research it | 5 |
-| Needs an expert | A judgement, such as how a regulation applies, that a source can't settle | Ask a qualified reviewer, such as legal or compliance | 2 |
+| Second-hand | Known only from a blog, summary, search snippet, aggregator or vendor claim | Find and read the primary source | 9 |
+| Source not read | The primary source exists, but the relevant part hasn't been read in full | Read it | 8 |
+| Not researched | Nobody has looked yet, often a cloud-mapping cell or a newer development | Research it | 6 |
+| Needs an expert | A judgement, such as how a regulation applies, that a source can't settle | Ask a qualified reviewer, such as legal or compliance | 3 |
 
 Sources read through automated tools can be misread; for legal, regulatory and high-stakes figures, a
 person's own read of the source is the confirmation that counts.
@@ -167,6 +171,11 @@ or fewer rows name it.
 | OpenAI snapshot pinning guidance; Anthropic dateless IDs are pinned | Second-hand | Secondary sources quoting provider docs | 3.7 |
 | EU AI Act Art. 15 (accuracy for high-risk systems) | Source not read | 3.15 now states Art. 15(1) and (3) as given by the AI Act Explorer's copy of the text; EUR-Lex's page didn't load in full. A person's read of Art. 15 on EUR-Lex clears it | 3.15, 5.4 |
 | "Change temperature or top-p, not both" and reasoning models rejecting sampling settings | Second-hand | Azure confirmed first-party; Anthropic and OpenAI via secondary sources (Anthropic API reference didn't load in full, 2026-11-02) | 0.1, 0.2 |
+| HAL per-scaffold cost and accuracy figures (e.g. two web scaffolds about two points apart, about 9× apart in cost) | Source not read | Abstract and introduction read; per-scaffold tables read only via a summary | 3.19 |
+| Agent-harness release status (Microsoft Agent Framework harness experimental features; AWS AgentCore harness GA date) and Google's absence of a "harness" term | Not researched | Pages read 2026-12-05; status changes fast; Google checked by search only | 3.19 |
+| DORA 2025: share of respondents using AI (~90%), sample (~5,000), throughput up and instability still up | Second-hand | Amplifier thesis read on dora.dev; figures from Google's announcement and press via search; full report not read | 4.9 |
+| Published software factories (StrongDM rules and scenarios; OpenAI ~1M lines, ~1,500 PRs) | Second-hand | Read first-party, but they are vendor self-reports with no outcome data; no independent replication exists | 4.9 |
+| Whether automated holdout validation satisfies independent-review controls (SOX change management, PCI DSS secure development) | Needs an expert | Primer's reading; ask audit | 4.9 |
 
 ## Research gaps
 
@@ -175,7 +184,7 @@ Topics the feasibility study didn't cover, and where they stand.
 - **Covered:** gateway and router products and routing research (3.1; RouteLLM not yet read); GraphRAG
   (3.4); memory taxonomies (3.11); structured outputs (3.7, 3.12); MCP revisions (3.10, with open items
   above); Azure and Bedrock service mappings (5.2, with open items above).
-- **Open:** Google's agent whitepapers (3.9).
+- **Open:** Google's agent whitepapers (3.9); OpenAI's agent guide definition re-read from the PDF (3.9 deep dive; the PDF didn't extract on 2026-12-05).
 
 ## Decisions
 

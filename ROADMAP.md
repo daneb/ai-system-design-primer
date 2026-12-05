@@ -102,7 +102,7 @@ plain, inconsistent in layout and rendered differently by every viewer.
 
 ### P1: next quarter
 
-- [ ] **First quarterly frontier review, due 2027-02-01:** 3.5, 3.10, 3.11, 4.5, 4.6, 5.2, 5.4, 5.5.
+- [ ] **First quarterly frontier review, due 2027-02-01:** 3.5, 3.10, 3.11, 4.5, 4.6, 5.2, 5.4, 5.5; and by 2027-03-05, 3.19 and 4.9.
   Re-check MCP and A2A versions, managed memory and agent services, EU AI Act guidance
   and standards, and any `(not verified)` cells in the cloud mapping.
 - [x] **Refresh 5.1 Numbers with Phase 3 figures:** tool-definition token costs, agent and multi-agent
@@ -131,6 +131,8 @@ plain, inconsistent in layout and rendered differently by every viewer.
 - [ ] **Interactive labs** (notebooks) alongside the scripts.
 - [ ] **Printable PDF** of the primer pages.
 - [ ] **Translations,** once the structure is stable.
+- [ ] **Author review of 3.19 Agent harness and 4.9 Design a software factory** (added 2026-12-05 as drafts). *Check:* status moves to review.
+- [ ] **Lab 3.19:** ablate one harness component at a time (forced verification, locked tests, progress file) on a toy task suite, with the model fixed.
 - [ ] **Add real-world architectures** to 5.5 as teams publish write-ups with scale and lessons.
 
 ## How items move
