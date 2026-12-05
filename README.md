@@ -264,14 +264,14 @@ More practice: [additional design questions](docs/4-solved-designs/4.8-unsolved-
 ## Progress
 
 <!-- status:start -->
-| Part | Sections | Published | Draft |
+| Part | Sections | Draft | Published |
 |---|---|---|---|
-| Part 0: Orientation | 4 | 4 | 0 |
-| Part 1: Method | 1 | 1 | 0 |
-| Part 2: Trade-offs | 7 | 7 | 0 |
-| Part 3: Components, in request order | 19 | 18 | 1 |
-| Part 4: Solved designs | 9 | 8 | 1 |
-| Part 5: Appendix | 6 | 6 | 0 |
+| Part 0: Orientation | 4 | 0 | 4 |
+| Part 1: Method | 1 | 0 | 1 |
+| Part 2: Trade-offs | 7 | 0 | 7 |
+| Part 3: Components, in request order | 19 | 1 | 18 |
+| Part 4: Solved designs | 9 | 1 | 8 |
+| Part 5: Appendix | 6 | 0 | 6 |
 <!-- status:end -->
 
 See [ROADMAP.md](ROADMAP.md) for what's next and [PLAN.md](PLAN.md) for the build plan and the

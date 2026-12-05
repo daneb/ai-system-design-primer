@@ -20,7 +20,7 @@ DEEP = DOCS / "deep-dives"
 README = ROOT / "README.md"
 
 MATURITY = {"stable", "mixed", "frontier", "speculative"}
-STATUS = {"planned", "draft", "review", "published"}
+STATUS = ("planned", "draft", "review", "published")  # workflow order; status_table columns follow it
 HUB_SECTIONS = {"3.4", "3.9", "3.17"}
 
 
