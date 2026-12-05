@@ -61,7 +61,7 @@ Most topics come with a small, runnable lab: a simulation or calculation, numpy 
 library only, with the prediction written down before the run and an honest note when it was wrong.
 
 <details>
-<summary>All 31 labs</summary>
+<summary>All 32 labs</summary>
 
 | Lab | Question |
 |---|---|
@@ -96,6 +96,7 @@ library only, with the prediction written down before the run and an honest note
 | [4.4](labs/4.4-document-review/README.md) | What 98% recall costs in lawyer time |
 | [4.5](labs/4.5-support-agent/README.md) | Consistency with policy in the prompt or in a policy engine |
 | [4.6](labs/4.6-coding-agent/README.md) | Review capacity caps merged work |
+| [4.9](labs/4.9-software-factory/README.md) | What replaces human review in a software factory, and what it misses |
 
 </details>
 
@@ -157,6 +158,7 @@ are recorded in [adr/](adr/). Work still to do is in [ROADMAP.md](ROADMAP.md).
 - [3.16 Observability](docs/3-components/3.16-observability.md) `S/F` · [deep dive](docs/deep-dives/3.16-observability.md)
 - [3.17 Security](docs/3-components/3.17-security.md) `S/F` · [deep dive](docs/deep-dives/3.17-security.md)
 - [3.18 Model adaptation](docs/3-components/3.18-model-adaptation.md) `S` · [deep dive](docs/deep-dives/3.18-model-adaptation.md)
+- [3.19 Agent harness](docs/3-components/3.19-agent-harness.md) `F` · [deep dive](docs/deep-dives/3.19-agent-harness.md)
 
 **Part 4: Solved designs**
 
@@ -168,6 +170,7 @@ are recorded in [adr/](adr/). Work still to do is in [ROADMAP.md](ROADMAP.md).
 - [4.6 Design a coding agent platform](docs/4-solved-designs/4.6-coding-agent.md) `F`
 - [4.7 Design an eval and release pipeline](docs/4-solved-designs/4.7-eval-and-release-pipeline.md) `S`
 - [4.8 Additional design questions](docs/4-solved-designs/4.8-unsolved-questions.md) `S/F`
+- [4.9 Design a software factory](docs/4-solved-designs/4.9-software-factory.md) `F`
 
 **Part 5: Appendix**
 
@@ -227,6 +230,7 @@ Full walkthrough with a worked example: [How to approach an AI system design que
 | Design a customer-support agent | [Solution](docs/4-solved-designs/4.5-customer-support-agent.md) |
 | Design a coding agent platform | [Solution](docs/4-solved-designs/4.6-coding-agent.md) |
 | Design an eval and release pipeline | [Solution](docs/4-solved-designs/4.7-eval-and-release-pipeline.md) |
+| Design a software factory (and how dark it can go) | [Solution](docs/4-solved-designs/4.9-software-factory.md) |
 | Add an AI system design question | [Contribute](CONTRIBUTING.md) |
 
 More practice: [additional design questions](docs/4-solved-designs/4.8-unsolved-questions.md).
@@ -260,14 +264,14 @@ More practice: [additional design questions](docs/4-solved-designs/4.8-unsolved-
 ## Progress
 
 <!-- status:start -->
-| Part | Sections | Published |
-|---|---|---|
-| Part 0: Orientation | 4 | 4 |
-| Part 1: Method | 1 | 1 |
-| Part 2: Trade-offs | 7 | 7 |
-| Part 3: Components, in request order | 18 | 18 |
-| Part 4: Solved designs | 8 | 8 |
-| Part 5: Appendix | 6 | 6 |
+| Part | Sections | Published | Draft |
+|---|---|---|---|
+| Part 0: Orientation | 4 | 4 | 0 |
+| Part 1: Method | 1 | 1 | 0 |
+| Part 2: Trade-offs | 7 | 7 | 0 |
+| Part 3: Components, in request order | 19 | 18 | 1 |
+| Part 4: Solved designs | 9 | 8 | 1 |
+| Part 5: Appendix | 6 | 6 | 0 |
 <!-- status:end -->
 
 See [ROADMAP.md](ROADMAP.md) for what's next and [PLAN.md](PLAN.md) for the build plan and the

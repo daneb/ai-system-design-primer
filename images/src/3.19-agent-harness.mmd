@@ -1,0 +1,15 @@
+%% alt: The model sits inside an inner harness, the runtime that the tool or framework ships: the loop with its limits, the tools, context management, state and memory, permissions and sandbox, and hooks. Around it, the outer harness that a team builds for its own codebase: guides such as instruction files and scripts act before the agent does, and sensors such as tests, linters and a separate evaluator report back after it acts. A trace records every step.
+flowchart TB
+  subgraph O[Outer harness: built by your team]
+    direction LR
+    GU[Guides<br/>instruction file, scripts,<br/>code mods] ~~~ SE[Sensors<br/>tests, types, linters,<br/>separate evaluator]
+  end
+  subgraph I[Inner harness: shipped with the tool or framework]
+    direction LR
+    LP[Loop<br/>and limits]:::control ~~~ M[Model]:::model ~~~ TL[Tools<br/>ACI]:::tool
+    CX[Context<br/>management]:::data ~~~ ST[(State and<br/>memory)]:::data ~~~ PS[Permissions,<br/>sandbox, hooks]:::control
+  end
+  O <-->|guides before it acts; sensors after| I
+  I ~~~ TR[(Trace of every step 3.16)]:::data
+  class GU control
+  class SE tool
