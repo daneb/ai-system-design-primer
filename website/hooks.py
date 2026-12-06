@@ -8,6 +8,11 @@ The repository root is the site root, so every relative link written for GitHub 
 - builds the navigation from front matter with scripts/primer.py, so a new section appears on its own;
 - puts a maturity, status and last-verified line and a Primer / Deep dive / Lab switch under each H1;
 - renders `## Flashcards` Q:/A: pairs as collapsible cards (the source format is unchanged);
+- gives the primer template's sections coloured panels, keyed by heading text (Key terms, Example,
+  When to use / When to avoid side by side, Disadvantages, Go deeper), and marks "Step N" headings;
+- sets a tall opening diagram beside the opening text on wide screens;
+- turns README into a landing page (hero, "Start here" cards, part cards) without the GitHub-only lines;
+- adds hover definitions for every glossary acronym;
 - lets Markdown render inside README's <details> block;
 - points links to repository files that are not pages (lab scripts, templates, LICENSE) at GitHub.
 
@@ -74,31 +79,37 @@ def first_heading(path):
     return path.stem
 
 
-def strip_suffix(title):
-    return re.sub(r":\s*deep dive$", "", title)
+def short_title(title):
+    """A nav label: the title before any subtitle, without "Design a" or a deep-dive suffix.
+    "3.14 Asynchronism: batch, durable execution, back-pressure" becomes "Asynchronism"."""
+    title = re.sub(r":\s*deep dive$", "", title)
+    title = re.split(r":\s| \(", title)[0]
+    title = re.sub(r"^Design an? ", "", title).strip()
+    return title[:1].upper() + title[1:]
 
 
-def lab_title(folder):
-    return re.sub(r"^Lab [\d.]+:\s*", "", first_heading(folder / "README.md"))
+def nav_label(sid, title):
+    return f"{sid} {short_title(title)}".strip()
 
 
 def build_nav():
     sections = primer.load_sections()
+    titles = {s["meta"].get("id"): s["meta"].get("title", "") for s in sections}
     deep = {d["meta"].get("id"): d for d in primer.load_deep_dives()}
     nav = [{"Home": "README.md"}]
     for part, tab in PART_TABS.items():
         group = [s for s in sections if s["meta"].get("id", "").split(".")[0] == part]
         if not group:
             continue
-        items = [{f"{s['meta']['id']} {s['meta'].get('title', '')}".strip(): rel(s["path"])} for s in group]
+        items = [{nav_label(s["meta"]["id"], s["meta"].get("title", "")): rel(s["path"])} for s in group]
         dives = [deep[s["meta"]["id"]] for s in group if s["meta"]["id"] in deep]
         if dives:
             items.append({"Deep dives": [
-                {f"{d['meta']['id']} {strip_suffix(d['meta'].get('title', ''))}": rel(d["path"])} for d in dives]})
+                {nav_label(d["meta"]["id"], d["meta"].get("title", "")): rel(d["path"])} for d in dives]})
         nav.append({tab: items})
     labs = sorted(lab_dirs().items(), key=lambda kv: primer.id_key(kv[0]))
     nav.append({"Labs": [{"How the labs work": "labs/README.md"}] + [
-        {f"{sid} {lab_title(d)}": rel(d / "README.md")}
+        {nav_label(sid, titles.get(sid) or first_heading(d / "README.md")): rel(d / "README.md")}
         for sid, d in labs]})
     adrs = [{first_heading(p).replace("ADR ", "", 1): rel(p)} for p in sorted((ROOT / "adr").glob("*.md"))]
     nav.append({"About": [{t: p} for t, p in PROJECT_PAGES if (ROOT / p).exists()]
@@ -120,7 +131,23 @@ def on_files(files, config):
     for sid, d in lab_dirs().items():
         views.setdefault(sid, {})["Lab"] = rel(d / "README.md")
     SITE["views"] = views
+    SITE["abbr"] = glossary_abbreviations()
     return files
+
+
+def glossary_abbreviations():
+    """Markdown abbreviation lines (`*[TTFT]: ...`) for every glossary term written as
+    "ACRONYM (expansion)", so hovering an acronym anywhere on the site shows its meaning."""
+    out = []
+    for line in primer.GLOSSARY.read_text(encoding="utf-8").splitlines():
+        m = re.match(r"^\| ([A-Z][A-Za-z0-9/&-]*)(?: \(([^)]+)\))? \| ([^|]+?) \|", line)
+        if not m or len(re.findall(r"[A-Z]", m.group(1))) < 2:
+            continue
+        meaning = re.sub(r"\[([^\]]+)\]\([^)]*\)", r"\1", m.group(3)).replace("`", "")
+        if len(meaning) > 220:
+            meaning = meaning[:217].rsplit(" ", 1)[0] + "…"
+        out.append(f"*[{m.group(1)}]: " + (f"{m.group(2)}. " if m.group(2) else "") + meaning)
+    return "\n".join(out)
 
 
 # --- page rewriting --------------------------------------------------------------------------------
@@ -239,18 +266,164 @@ def flashcards(markdown):
     return markdown[:block.start(1)] + "\n" + body + markdown[block.end(1):]
 
 
+FENCE = re.compile(r"^```.*?^```[ \t]*$", re.S | re.M)
+
+
+def split_h2(markdown):
+    """Split into [preamble, '## ...' section, ...], ignoring '## ' inside code fences."""
+    fences = []
+    masked = FENCE.sub(lambda m: fences.append(m.group(0)) or f"\x00{len(fences) - 1}\x00", markdown)
+    unmask = lambda t: re.sub(r"\x00(\d+)\x00", lambda m: fences[int(m.group(1))], t)
+    return [unmask(p) for p in re.split(r"(?m)^(?=## )", masked)]
+
+
+# Primer-template sections that get a coloured panel (colours from STYLE.md § Diagrams).
+SECTION_KINDS = [(r"Key terms$", "terms"), (r"Example$", "example"), (r"When to use$", "use"),
+                 (r"When to avoid", "avoid"), (r"Disadvantages", "cons"), (r"Go deeper$", "deeper")]
+
+
+def section_kind(section):
+    heading = section.split("\n", 1)[0][3:].strip()
+    return next((kind for pattern, kind in SECTION_KINDS if re.match(pattern, heading)), None)
+
+
+def panel(section, kind):
+    return f'<div class="asdp-sec asdp-sec--{kind}" markdown="1">\n\n{section.strip()}\n\n</div>\n\n'
+
+
+def style_sections(markdown):
+    parts = split_h2(markdown)
+    out, i = [parts[0]], 1
+    while i < len(parts):
+        kind = section_kind(parts[i])
+        nxt = section_kind(parts[i + 1]) if i + 1 < len(parts) else None
+        if kind == "use" and nxt == "avoid":       # compare side by side on wide screens
+            out.append('<div class="asdp-pair" markdown="1">\n\n' + panel(parts[i], kind)
+                       + panel(parts[i + 1], nxt) + "</div>\n\n")
+            i += 2
+            continue
+        out.append(panel(parts[i], kind) if kind else parts[i])
+        i += 1
+    markdown = "".join(out)
+    # Solved designs: "## Step 3: High-level design" gets a step marker; the anchor is unchanged.
+    return re.sub(r"(?m)^## Step (\d+): ", r'## <span class="asdp-step">Step \1</span> ', markdown)
+
+
+DIAGRAM = re.compile(r"(<picture>.*?</picture>|^!\[[^\]]*\]\([^)\s]+\.svg\)[ \t]*$)"
+                     r"((?:\s*^<!--.*?-->[ \t]*$|\s*^\*[^*\n][^\n]*\*[ \t]*$)*)", re.S | re.M)
+
+
+def svg_ratio(page_uri, block):
+    srcs = re.findall(r'(?:srcset|src)="([^"]+\.svg)"|\]\(([^)\s]+\.svg)\)', block)
+    for a, b in srcs:
+        path = ROOT / posixpath.normpath(posixpath.join(posixpath.dirname(page_uri), a or b))
+        head = path.read_text(encoding="utf-8")[:600] if path.exists() else ""
+        w, h = re.search(r'width="([\d.]+)', head), re.search(r'height="([\d.]+)', head)
+        if w and h:
+            return float(h.group(1)) / float(w.group(1))
+    return 0
+
+
+def lead_figure(markdown, page_uri):
+    """A tall diagram above the opening text sits beside it on wide screens instead, so a reader
+    sees words on the first screen. Wide diagrams stay where they are."""
+    parts = split_h2(markdown)
+    pre = parts[0]
+    h1 = re.search(r"^# .*$", pre, re.M)
+    if not h1:
+        return markdown
+    body = pre[h1.end():]
+    m = DIAGRAM.search(body)
+    if not m or svg_ratio(page_uri, m.group(1)) < 1.25:
+        return markdown
+    text = (body[:m.start()] + body[m.end():]).strip()
+    if not text:
+        return markdown
+    lead = ('<div class="asdp-lead" markdown="1">\n<div class="asdp-lead__text" markdown="1">\n\n'
+            f"{text}\n\n</div>\n"
+            '<div class="asdp-lead__fig" markdown="1">\n\n'
+            f"{m.group(0).strip()}\n\n</div>\n</div>\n\n")
+    return pre[:h1.end()] + "\n\n" + lead + "".join(parts[1:])
+
+
+# --- home page ----------------------------------------------------------------------------------
+
+def landing(markdown):
+    """README as a landing page: a hero, the "Start here" table as cards, the index as part cards.
+    Every word comes from README.md or front matter; GitHub-only lines (badges, the link to this
+    site) are left out."""
+    parts = split_h2(markdown)
+    pre, sections = parts[0], parts[1:]
+    picture = re.search(r"<picture>.*?</picture>", pre, re.S)
+    intro = [p.strip() for p in re.split(r"\n\s*\n", re.sub(r"<picture>.*?</picture>|<!--.*?-->", "", pre, flags=re.S))
+             if p.strip() and not p.lstrip().startswith(("# ", "[![")) and "Read it as a website" not in p]
+    sections_n = len(primer.load_sections())
+    stats = (f"{sections_n} sections · {len(lab_dirs())} labs · {len(primer.collect_cards())} flashcards"
+             f" · {len(primer.glossary_terms()[0])} glossary terms")
+    hero = ('<div class="asdp-hero" markdown="1">\n\n# The AI System Design Primer\n\n'
+            + "\n\n".join(intro)
+            + "\n\n[Start with orientation](docs/0-orientation/0-orientation.md){ .md-button .md-button--primary }"
+            " [Find a pattern by problem](docs/5-appendix/5.7-pattern-catalogue.md){ .md-button }\n\n"
+            f'<p class="asdp-hero__stats">{stats}</p>\n\n</div>\n\n')
+    out = [hero]
+    for s in sections:
+        heading = s.split("\n", 1)[0]
+        if heading.startswith("## Start here"):
+            rows = re.findall(r"^\| (?!If you are|---)(.+?) \| (.+?) \|[ \t]*$", s, re.M)
+            cards = "\n".join(f'<div class="asdp-start" markdown="1">\n<p class="asdp-start__who">{who}</p>\n\n'
+                              f"{what}\n\n</div>" for who, what in rows)
+            out.append(f'{heading}\n\n<div class="asdp-starts" markdown="1">\n{cards}\n</div>\n\n')
+            if picture:
+                out.append(f'<div class="asdp-hero-figure" markdown="1">\n\n{picture.group(0)}\n\n</div>\n\n')
+        elif heading.startswith("## Index of AI system design topics"):
+            out.append(f"{heading}\n\n{part_cards()}\n\n")
+        else:
+            out.append(s)
+    return "".join(out)
+
+
+def part_cards():
+    cards = []
+    for part, name in primer.PARTS.items():
+        group = [s for s in primer.load_sections() if s["meta"].get("id", "").split(".")[0] == part]
+        if not group:
+            continue
+        items = []
+        for s in group:
+            m = s["meta"]
+            maturity = m.get("maturity", "")
+            label = MATURITY.get(maturity, ("", ""))[1]
+            items.append(f'- [{nav_label(m["id"], m.get("title", ""))}]({rel(s["path"])})'
+                         f' <span class="asdp-dot asdp-dot--{maturity}" title="{label}"></span>')
+        wide = " asdp-part--wide" if len(group) > 10 else ""
+        title, _, subtitle = name.partition(": ")
+        cards.append(f'<div class="asdp-part{wide}" markdown="1">\n'
+                     f'<p class="asdp-part__title"><span>{title}</span> {subtitle}'
+                     f' <span class="asdp-part__count">{len(group)}</span></p>\n\n' + "\n".join(items) + "\n\n</div>")
+    legend = ('<p class="asdp-legend"><span class="asdp-dot asdp-dot--stable"></span> stable core '
+              '<span class="asdp-dot asdp-dot--mixed"></span> stable concept, volatile specifics '
+              '<span class="asdp-dot asdp-dot--frontier"></span> frontier</p>')
+    return legend + '\n\n<div class="asdp-parts" markdown="1">\n' + "\n".join(cards) + "\n</div>"
+
+
 def on_page_markdown(markdown, page, config, files):
     uri = page.file.src_uri
-    if uri == "README.md":
-        page.meta["hide"] = ["navigation"]
     markdown = rewrite_links(markdown, uri)
+    if uri == "README.md":
+        page.meta["hide"] = ["navigation", "toc"]
+        return landing(markdown) + "\n\n" + SITE["abbr"]
     markdown = flashcards(markdown)
     head = page_head(page)
     # Material reads `status` as its own page-status icon in the nav; ours is the review workflow.
     if "status" in page.meta:
         page.meta["primer_status"] = page.meta.pop("status")
+    markdown = lead_figure(markdown, uri)
+    if uri.startswith("docs/") and not uri.startswith("docs/deep-dives/"):
+        markdown = style_sections(markdown)
     if head:
         m = re.search(r"^# .*$", markdown, re.M)
         at = m.end() if m else 0
         markdown = markdown[:at] + "\n\n" + head + "\n" + markdown[at:].lstrip("\n")
+    if uri != rel(primer.GLOSSARY):
+        markdown += "\n\n" + SITE["abbr"]
     return markdown

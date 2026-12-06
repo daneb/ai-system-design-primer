@@ -43,7 +43,10 @@ python3 -m venv .venv && .venv/bin/pip install -r website/requirements.txt
 
 New sections, deep dives and labs appear in the site's navigation on their own, from front matter.
 Links work as they do on GitHub; links to files that aren't pages (lab scripts, templates) point to
-the repository.
+the repository. The coloured panels on primer pages key off the template's headings (Key terms,
+Example, When to use, When to avoid, Disadvantages, Go deeper), so keep those names. Glossary
+acronyms get hover definitions everywhere. `mkdocs serve` doesn't reload `website/hooks.py`;
+restart it after changing that file.
 
 ## Rules for content
 
