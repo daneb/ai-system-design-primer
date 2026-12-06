@@ -18,7 +18,10 @@ frontier that must be dated and rewritten on a schedule. The hard part is stayin
 - **CI** checks front matter, review dates, the README, diagrams, links, flashcards and every lab.
 - **Since the first release (2026-12-05):** 3.19 Agent harness and 4.9 Design a software factory added as drafts,
   with Lab 4.9; 3.9 extended with agent definitions and the agency spectrum. 5.7 Pattern catalogue added as a
-  draft (2026-12-06), with the research behind it in `research/`. 27 claims now open.
+  draft (2026-12-06), with the research behind it in `research/`; then 3.20 Retrieval over graphs and
+  structured data and 4.10 Design a text-to-SQL analytics assistant (drafts, with Labs 3.20 and 4.10), newer
+  retrieval and agent patterns in the 3.4, 3.6, 2.3, 3.9 and 3.10 deep dives, and reproducible labs (pinned
+  dependencies, machine-independent charts). 32 claims now open.
 
 ## Definition of done for a section
 
@@ -97,11 +100,13 @@ last. Each section followed the definition of done above.
 - [x] **3.10** Multi-agent topologies and protocols (MCP, A2A)
 - [x] **3.11** Agent memory — published (1 open item)
 - [ ] **3.19** Agent harness — draft, added 2026-12-05 (2 open items)
+- [ ] **3.20** Retrieval over graphs and structured data — draft, added 2026-12-06, with Lab 3.20 (4 open items)
 - [x] **3.16** Observability — published (1 open item)
 - [x] **4.4** Design a regulated document-review assistant — published (1 open item)
 - [x] **4.5** Design a customer-support agent — published (1 open item)
 - [x] **4.6** Design a coding agent platform — published (1 open item)
 - [ ] **4.9** Design a software factory — draft, added 2026-12-05, with Lab 4.9 (2 open items)
+- [ ] **4.10** Design a text-to-SQL analytics assistant — draft, added 2026-12-06, with Lab 4.10 (2 open items)
 
 ### Phase 4: Cross-cutting appendices
 
@@ -134,8 +139,8 @@ below has one of four kinds, which says what it takes to clear it:
 
 | Kind | Meaning | To clear it | Open |
 |---|---|---|---|
-| Second-hand | Known only from a blog, summary, search snippet, aggregator or vendor claim | Find and read the primary source | 10 |
-| Source not read | The primary source exists, but the relevant part hasn't been read in full | Read it | 8 |
+| Second-hand | Known only from a blog, summary, search snippet, aggregator or vendor claim | Find and read the primary source | 14 |
+| Source not read | The primary source exists, but the relevant part hasn't been read in full | Read it | 9 |
 | Not researched | Nobody has looked yet, often a cloud-mapping cell or a newer development | Research it | 6 |
 | Needs an expert | A judgement, such as how a regulation applies, that a source can't settle | Ask a qualified reviewer, such as legal or compliance | 3 |
 
@@ -178,7 +183,12 @@ or fewer rows name it.
 | DORA 2025: share of respondents using AI (~90%), sample (~5,000), throughput up and instability still up | Second-hand | Amplifier thesis read on dora.dev; figures from Google's announcement and press via search; full report not read | 4.9 |
 | Published software factories (StrongDM rules and scenarios; OpenAI ~1M lines, ~1,500 PRs) | Second-hand | Read first-party, but they are vendor self-reports with no outcome data; no independent replication exists | 4.9 |
 | Whether automated holdout validation satisfies independent-review controls (SOX change management, PCI DSS secure development) | Needs an expert | Primer's reading; ask audit | 4.9 |
-| "Not taught yet" evidence: Spider 2.0 best agent about a fifth of tasks (21.3%); GraphRAG helps multi-hop, loses on fact lookup, costs more to build | Second-hand | Spider 2.0 from the ICLR abstract via search; Han et al. main tables read, cost table and GraphRAG-Bench results only via a summary (see `research/Pattern catalogue research (2026-12-06).md`). Clear when writing 3.20 | 5.7 |
+| Spider 2.0: best agent 21.3% of tasks, against 91.2% on Spider 1.0 and 73.0% on BIRD | Second-hand | From the ICLR 2025 abstract via search; read the paper's results table. (Han et al.'s GraphRAG figures used in 3.20 were read in the paper's own tables; its cost table and GraphRAG-Bench results were not used.) | 3.20, 4.10, 5.7 |
+| AWS Bedrock Knowledge Bases: GraphRAG preview Dec 2024 and GA March 2025; structured data retrieval Dec 2024 | Second-hand | Dates from AWS What's New pages via search; the GA blog post didn't load. User-guide limits were read in full | 3.20 |
+| Release status of Fabric data agent NL2SQL (GA), AlloyDB AI natural language (preview) and the Conversational Analytics API | Second-hand | From search results over first-party docs; product names and status change fast | 3.20, 4.10 |
+| HippoRAG: up to 20% better multi-hop retrieval; one step 10–30× cheaper and 6–13× faster than iterative retrieval | Second-hand | From the abstract via search (an earlier version said 10–20×); read the paper | 3.20 |
+| CodeAct "up to 20% more tasks across 17 models" and venue; Anthropic's code execution with MCP (loads tools on demand, filters in the sandbox) | Second-hand | CodeAct abstract via search; Anthropic post via search excerpts only. Its token-saving figures were deliberately not used | 3.9 |
+| Multi-query with fusion ("RAG-Fusion"): recall gains, disputed answer gains | Source not read | The original write-up wasn't found; described from later papers via search | 3.4 |
 
 ## Research gaps
 
