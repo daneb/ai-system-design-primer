@@ -63,7 +63,7 @@ library only, with the prediction written down before the run and an honest note
 How to run them (`pip install -r labs/requirements.txt`) and how to add one: [labs/README.md](labs/README.md).
 
 <details>
-<summary>All 33 labs</summary>
+<summary>All 34 labs</summary>
 
 | Lab | Question |
 |---|---|
@@ -100,6 +100,7 @@ How to run them (`pip install -r labs/requirements.txt`) and how to add one: [la
 | [4.5](labs/4.5-support-agent/README.md) | Consistency with policy in the prompt or in a policy engine |
 | [4.6](labs/4.6-coding-agent/README.md) | Review capacity caps merged work |
 | [4.9](labs/4.9-software-factory/README.md) | What replaces human review in a software factory, and what it misses |
+| [4.10](labs/4.10-text-to-sql/README.md) | Which checks catch wrong SQL? |
 
 </details>
 
@@ -177,6 +178,7 @@ are recorded in [adr/](adr/). Work still to do is in [ROADMAP.md](ROADMAP.md).
 - [4.7 Design an eval and release pipeline](docs/4-solved-designs/4.7-eval-and-release-pipeline.md) `S`
 - [4.8 Additional design questions](docs/4-solved-designs/4.8-unsolved-questions.md) `S/F`
 - [4.9 Design a software factory](docs/4-solved-designs/4.9-software-factory.md) `F`
+- [4.10 Design a text-to-SQL analytics assistant](docs/4-solved-designs/4.10-text-to-sql-analytics.md) `F`
 
 **Part 5: Appendix**
 
@@ -238,6 +240,7 @@ Full walkthrough with a worked example: [How to approach an AI system design que
 | Design a coding agent platform | [Solution](docs/4-solved-designs/4.6-coding-agent.md) |
 | Design an eval and release pipeline | [Solution](docs/4-solved-designs/4.7-eval-and-release-pipeline.md) |
 | Design a software factory (and how dark it can go) | [Solution](docs/4-solved-designs/4.9-software-factory.md) |
+| Design a text-to-SQL analytics assistant | [Solution](docs/4-solved-designs/4.10-text-to-sql-analytics.md) |
 | Add an AI system design question | [Contribute](CONTRIBUTING.md) |
 
 More practice: [additional design questions](docs/4-solved-designs/4.8-unsolved-questions.md).
@@ -279,7 +282,7 @@ More practice: [additional design questions](docs/4-solved-designs/4.8-unsolved-
 | Part 1: Method | 1 | 0 | 1 |
 | Part 2: Trade-offs | 7 | 0 | 7 |
 | Part 3: Components, in request order | 20 | 2 | 18 |
-| Part 4: Solved designs | 9 | 1 | 8 |
+| Part 4: Solved designs | 10 | 2 | 8 |
 | Part 5: Appendix | 7 | 1 | 6 |
 <!-- status:end -->
 

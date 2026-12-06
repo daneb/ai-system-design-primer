@@ -31,6 +31,7 @@
  "3.8-serving-internals.mmd": "cf7916cbafed871f",
  "3.9-workflows-and-agents.mmd": "d2b74e860c043856",
  "4.1-llm-inference-api.mmd": "e7f58ee28745c993",
+ "4.10-text-to-sql-analytics.mmd": "3e8089b54e11e092",
  "4.2-enterprise-rag-assistant.mmd": "5e2f53c639d51389",
  "4.3-enterprise-ai-gateway.mmd": "88ce4863f7dabf6b",
  "4.4-regulated-document-review.mmd": "64f1cbfa40c78dff",
