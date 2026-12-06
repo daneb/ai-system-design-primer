@@ -22,6 +22,8 @@ exclude = [
   # Oxford Academic serves checkers a Cloudflare challenge (403). Checked 2026-12-05: the book's DOI
   # (10.1093/oso/9780195062168.001.0001) resolves to the linked page.
   '^https://academic\.oup\.com/',
+  # Uber's engineering blog answers checkers with 406 Not Acceptable. Read with HTTP 200 on 2026-12-06.
+  '^https://(www\.)?uber\.com/',
   # HAL (French open archive) sits behind Anubis proof-of-work bot protection, so checkers time out.
   '^https://([a-z-]+\.)?hal\.science/',
   # EUR-Lex answers checkers with 202 Accepted (it queues the request) instead of the page.

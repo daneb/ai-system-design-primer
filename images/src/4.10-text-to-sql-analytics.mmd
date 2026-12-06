@@ -1,0 +1,20 @@
+%% alt: Four stages. Understand: the question passes the gateway to an intent and domain step, which asks the user a clarifying question when the request is ambiguous. Context: schema linking retrieves the relevant tables and columns, with worked examples and business definitions from the semantic layer. Check and run: the model writes candidate queries; a validator rejects any that don't parse, aren't read-only, use unknown names or would cost too much; the rest run read-only as the user, with row-level security and a timeout, and their results are compared and voted on. Answer: the result is shown with the SQL, tables and definitions used, and analyst-verified corrections become new examples and eval questions.
+flowchart TB
+  subgraph UN[Understand]
+    direction LR
+    U[User question] --> GW[Gateway 3.1]:::control --> IN[Intent and domain;<br/>ask if ambiguous]:::model
+  end
+  subgraph CTX[Context]
+    direction LR
+    SL[Schema linking:<br/>tables, then columns]:::tool ~~~ EX[(Worked examples)]:::data ~~~ DEF[(Business definitions,<br/>semantic layer)]:::data
+  end
+  subgraph CR[Check and run]
+    direction LR
+    GEN[Write candidate<br/>queries]:::model --> VAL[Validate: parses,<br/>read-only, names exist,<br/>cost limit]:::control --> RUN[Run read-only<br/>as the user]:::tool --> VOTE[Compare results,<br/>vote, retry once]:::control
+  end
+  subgraph AN[Answer]
+    direction LR
+    ANS[Answer with the SQL,<br/>tables and definitions]:::model --> FB[Feedback and analyst<br/>corrections]:::human
+  end
+  UN --> CTX --> CR --> AN
+  CTX <-.-|corrections become examples and eval questions| AN

@@ -10,8 +10,9 @@ temperatures?
 python3 tokens.py
 ```
 
-Standard library only; seeded; about five seconds. Part 1 trains a byte-pair encoding (BPE) tokenizer
-with 1,000 merges on this primer's Part 2 and 3 pages. Production tokenizers have 100,000 or more
+Standard library only; seeded; about 15 seconds. Part 1 trains a byte-pair encoding (BPE) tokenizer
+with 1,000 merges on this primer's Part 2 and 3 pages, frozen in `corpus.txt` as they stood on
+2 November 2026 so the counts don't move as the primer grows (`--refresh-corpus` rebuilds it). Production tokenizers have 100,000 or more
 entries and many languages in their training data, so compare the ratios, not the absolute counts.
 Part 2 samples a 40-token answer 500 times from fixed next-token scores, where the model is fairly
 sure at every step.

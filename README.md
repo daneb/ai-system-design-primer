@@ -20,6 +20,7 @@ patterns that have converged across the industry, along with the ones that are s
 | New to building on models | [Orientation](docs/0-orientation/0-orientation.md) and the foundations [0.1](docs/0-orientation/0.1-tokens-context-and-sampling.md)–[0.3](docs/0-orientation/0.3-tool-calling.md), then the [trade-offs](#index-of-ai-system-design-topics) in Part 2 |
 | Preparing for an interview or design review | The [method](docs/1-method/1-method.md), two [solved designs](#ai-system-design-questions-with-solutions), then the [practice questions](docs/4-solved-designs/4.8-unsolved-questions.md); pace yourself with the [study guide](#study-guide) |
 | Building a system now | The [component](#index-of-ai-system-design-topics) you need and its deep dive, the [numbers](docs/5-appendix/5.1-numbers.md) and the [cloud mapping](docs/5-appendix/5.2-cloud-mapping.md) |
+| Looking for a pattern (RAG, agents, guardrails…) | The [pattern catalogue](docs/5-appendix/5.7-pattern-catalogue.md): start from the problem, find the pattern and the section that teaches it |
 | Reviewing risk or security | [2.4 Capability vs security](docs/2-trade-offs/2.4-capability-vs-security.md), [3.2](docs/3-components/3.2-input-guardrails.md), [3.12](docs/3-components/3.12-output-guardrails.md), [3.17](docs/3-components/3.17-security.md) and the [governance crosswalk](docs/5-appendix/5.4-governance-crosswalk.md) |
 
 ## Motivation
@@ -59,9 +60,10 @@ maturity, so you can study one part, or suspend `maturity::frontier` cards when 
 
 Most topics come with a small, runnable lab: a simulation or calculation, numpy or the standard
 library only, with the prediction written down before the run and an honest note when it was wrong.
+How to run them (`pip install -r labs/requirements.txt`) and how to add one: [labs/README.md](labs/README.md).
 
 <details>
-<summary>All 32 labs</summary>
+<summary>All 34 labs</summary>
 
 | Lab | Question |
 |---|---|
@@ -91,12 +93,14 @@ library only, with the prediction written down before the run and an honest note
 | [3.16](labs/3.16-observability/README.md) | Which agent traces should you keep? |
 | [3.17](labs/3.17-security/README.md) | Pin your tools, and see what pinning can't see |
 | [3.18](labs/3.18-model-adaptation/README.md) | What LoRA trains, and when a fine-tune pays for itself |
+| [3.20](labs/3.20-graph-and-structured-retrieval/README.md) | When does a graph beat plain retrieval? |
 | [4.1](labs/4.1-inference-api/README.md) | How many accelerators does a self-hosted inference API need? |
 | [4.2](labs/4.2-enterprise-rag/README.md) | Where the money goes in an enterprise RAG assistant |
 | [4.4](labs/4.4-document-review/README.md) | What 98% recall costs in lawyer time |
 | [4.5](labs/4.5-support-agent/README.md) | Consistency with policy in the prompt or in a policy engine |
 | [4.6](labs/4.6-coding-agent/README.md) | Review capacity caps merged work |
 | [4.9](labs/4.9-software-factory/README.md) | What replaces human review in a software factory, and what it misses |
+| [4.10](labs/4.10-text-to-sql/README.md) | Which checks catch wrong SQL? |
 
 </details>
 
@@ -115,6 +119,8 @@ are recorded in [adr/](adr/). Work still to do is in [ROADMAP.md](ROADMAP.md).
 >
 > Each section links to its deep dive. Maturity is marked `S` (stable core), `S/F` (stable concept,
 > volatile specifics) or `F` (frontier, expect rewrites).
+>
+> Looking for a pattern by the problem it solves? Use the [pattern catalogue](docs/5-appendix/5.7-pattern-catalogue.md).
 
 <!-- toc:start -->
 **Part 0: Orientation**
@@ -159,6 +165,7 @@ are recorded in [adr/](adr/). Work still to do is in [ROADMAP.md](ROADMAP.md).
 - [3.17 Security](docs/3-components/3.17-security.md) `S/F` · [deep dive](docs/deep-dives/3.17-security.md)
 - [3.18 Model adaptation](docs/3-components/3.18-model-adaptation.md) `S` · [deep dive](docs/deep-dives/3.18-model-adaptation.md)
 - [3.19 Agent harness](docs/3-components/3.19-agent-harness.md) `F` · [deep dive](docs/deep-dives/3.19-agent-harness.md)
+- [3.20 Retrieval over graphs and structured data](docs/3-components/3.20-graph-and-structured-retrieval.md) `F` · [deep dive](docs/deep-dives/3.20-graph-and-structured-retrieval.md)
 
 **Part 4: Solved designs**
 
@@ -171,6 +178,7 @@ are recorded in [adr/](adr/). Work still to do is in [ROADMAP.md](ROADMAP.md).
 - [4.7 Design an eval and release pipeline](docs/4-solved-designs/4.7-eval-and-release-pipeline.md) `S`
 - [4.8 Additional design questions](docs/4-solved-designs/4.8-unsolved-questions.md) `S/F`
 - [4.9 Design a software factory](docs/4-solved-designs/4.9-software-factory.md) `F`
+- [4.10 Design a text-to-SQL analytics assistant](docs/4-solved-designs/4.10-text-to-sql-analytics.md) `F`
 
 **Part 5: Appendix**
 
@@ -180,6 +188,7 @@ are recorded in [adr/](adr/). Work still to do is in [ROADMAP.md](ROADMAP.md).
 - [5.4 Governance crosswalk: OWASP, FINOS, EU AI Act](docs/5-appendix/5.4-governance-crosswalk.md) `F`
 - [5.5 Real-world architectures and engineering blogs](docs/5-appendix/5.5-real-world-architectures.md) `F`
 - [5.6 Glossary](docs/5-appendix/5.6-glossary.md) `S`
+- [5.7 Pattern catalogue: find a pattern by the problem it solves](docs/5-appendix/5.7-pattern-catalogue.md) `S/F`
 <!-- toc:end -->
 
 ## Study guide
@@ -231,6 +240,7 @@ Full walkthrough with a worked example: [How to approach an AI system design que
 | Design a coding agent platform | [Solution](docs/4-solved-designs/4.6-coding-agent.md) |
 | Design an eval and release pipeline | [Solution](docs/4-solved-designs/4.7-eval-and-release-pipeline.md) |
 | Design a software factory (and how dark it can go) | [Solution](docs/4-solved-designs/4.9-software-factory.md) |
+| Design a text-to-SQL analytics assistant | [Solution](docs/4-solved-designs/4.10-text-to-sql-analytics.md) |
 | Add an AI system design question | [Contribute](CONTRIBUTING.md) |
 
 More practice: [additional design questions](docs/4-solved-designs/4.8-unsolved-questions.md).
@@ -248,6 +258,8 @@ More practice: [additional design questions](docs/4-solved-designs/4.8-unsolved-
 - [Real-world architectures](docs/5-appendix/5.5-real-world-architectures.md): engineering write-ups
   and independent studies.
 - [Glossary](docs/5-appendix/5.6-glossary.md) and changelog.
+- [Pattern catalogue](docs/5-appendix/5.7-pattern-catalogue.md): RAG, agent, safety, cost and serving
+  patterns, keyed by the problem each one solves.
 
 ## How this primer differs from the original, and from a blog post
 
@@ -269,9 +281,9 @@ More practice: [additional design questions](docs/4-solved-designs/4.8-unsolved-
 | Part 0: Orientation | 4 | 0 | 4 |
 | Part 1: Method | 1 | 0 | 1 |
 | Part 2: Trade-offs | 7 | 0 | 7 |
-| Part 3: Components, in request order | 19 | 1 | 18 |
-| Part 4: Solved designs | 9 | 1 | 8 |
-| Part 5: Appendix | 6 | 0 | 6 |
+| Part 3: Components, in request order | 20 | 2 | 18 |
+| Part 4: Solved designs | 10 | 2 | 8 |
+| Part 5: Appendix | 7 | 1 | 6 |
 <!-- status:end -->
 
 See [ROADMAP.md](ROADMAP.md) for what's next and [PLAN.md](PLAN.md) for the build plan and the

@@ -26,6 +26,8 @@ Read [STYLE.md](STYLE.md) first: it sets the audience, voice, length budgets and
    python3 scripts/primer.py readme
    python3 scripts/primer.py flashcards
    ```
+5. If the section has a lab, follow [labs/README.md](labs/README.md) and
+   [templates/lab.md](templates/lab.md): prediction first, seeded, results pasted from the run.
 
 ## Rules for content
 
@@ -37,7 +39,8 @@ Read [STYLE.md](STYLE.md) first: it sets the audience, voice, length budgets and
   [5.2](docs/5-appendix/5.2-cloud-mapping.md).
 - **Paraphrase.** Summarise sources in your own words; quote only short phrases where the exact wording
   matters.
-- **Diagrams as text.** Mermaid inline, or Excalidraw files committed next to the section.
+- **Diagrams as text.** A Mermaid source in `images/src/`, rendered to SVG with `scripts/diagrams.py`;
+  never a Mermaid block inside a page (see STYLE.md, Diagrams).
 - **Flashcards.** 3–6 cards per primer page, in the form:
   ```
   Q: What three capabilities make up the lethal trifecta?

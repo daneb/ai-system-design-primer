@@ -1,0 +1,5 @@
+# Lab dependencies, pinned so every machine gets the same numbers and byte-identical charts.
+# Most labs need only the standard library; 15 use numpy, and matplotlib only draws result.svg.
+#   python3 -m venv .venv && .venv/bin/pip install -r labs/requirements.txt
+numpy==2.5.5
+matplotlib==3.11.2

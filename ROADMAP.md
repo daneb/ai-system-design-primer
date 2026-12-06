@@ -102,7 +102,7 @@ plain, inconsistent in layout and rendered differently by every viewer.
 
 ### P1: next quarter
 
-- [ ] **First quarterly frontier review, due 2027-02-01:** 3.5, 3.10, 3.11, 4.5, 4.6, 5.2, 5.4, 5.5; and by 2027-03-05, 3.19 and 4.9.
+- [ ] **First quarterly frontier review, due 2027-02-01:** 3.5, 3.10, 3.11, 4.5, 4.6, 5.2, 5.4, 5.5; by 2027-03-05, 3.19 and 4.9; and by 2027-03-06, 3.20 and 4.10.
   Re-check MCP and A2A versions, managed memory and agent services, EU AI Act guidance
   and standards, and any `(not verified)` cells in the cloud mapping.
 - [x] **Refresh 5.1 Numbers with Phase 3 figures:** tool-definition token costs, agent and multi-agent
@@ -124,8 +124,8 @@ plain, inconsistent in layout and rendered differently by every viewer.
 
 - [ ] **Map Lakshmanan and Hapke** into the pattern crosswalk (5.3) from the published edition; check
   Gulli and Fowler names against their sources.
-- [ ] **New solved designs** from 4.8, in order of reader value: text-to-SQL analytics assistant,
-  real-time voice agent, deep-research agent, web-grounded answer engine.
+- [ ] **New solved designs** from 4.8, in order of reader value: real-time voice agent, deep-research
+  agent, web-grounded answer engine. (Text-to-SQL done 2026-12-06: 4.10.)
 - [ ] **Static site** (for example MkDocs) with search, rendered diagrams and the deep dives side by
   side; keep Markdown in the repository as the source.
 - [ ] **Interactive labs** (notebooks) alongside the scripts.
@@ -133,6 +133,21 @@ plain, inconsistent in layout and rendered differently by every viewer.
 - [ ] **Translations,** once the structure is stable.
 - [ ] **Author review of 3.19 Agent harness and 4.9 Design a software factory** (added 2026-12-05 as drafts). *Check:* status moves to review.
 - [ ] **Lab 3.19:** ablate one harness component at a time (forced verification, locked tests, progress file) on a toy task suite, with the model fixed.
+- [ ] **Pattern catalogue follow-ups** (research: `research/Pattern catalogue research (2026-12-06).md`).
+  *Done 2026-12-06:* 5.7 Pattern catalogue (draft), then every follow-up:
+  - [x] **3.20 Retrieval over graphs and structured data** (GraphRAG, knowledge graphs, text-to-SQL), primer,
+    deep dive and Lab 3.20; its rows moved into the 5.7 tables.
+  - [x] **3.4 and 3.6 deep dives:** HyDE, multi-query with fusion, late chunking, RAPTOR, late interaction.
+  - [x] **Agent additions:** plan-and-execute and code as action (3.9), swarm (3.10), Google's names (5.3).
+  - [x] **Long-document summarisation** (hierarchical merging vs incremental updating) in the 2.3 deep dive.
+  - [x] **4.10 Design a text-to-SQL analytics assistant**, with Lab 4.10.
+  - [ ] **Author review of 5.7, 3.20 and 4.10.** *Check:* status moves to review.
+  - [ ] **Clear the five new verification-debt rows** (Spider 2.0, AWS dates, product status, HippoRAG,
+    CodeAct and the MCP post, RAG-Fusion).
+- [x] **Lab reproducibility** (2026-12-06): `labs/requirements.txt` pins numpy and matplotlib; charts lay
+  out text with a bundled font, so they're byte-identical across machines, and CI fails on a stale
+  chart; Lab 0.1 reads a frozen corpus; `primer.py labs` warns when a README result no longer matches
+  its lab; `labs/README.md` and `templates/lab.md` guide new labs.
 - [ ] **Add real-world architectures** to 5.5 as teams publish write-ups with scale and lessons.
 
 ## How items move
