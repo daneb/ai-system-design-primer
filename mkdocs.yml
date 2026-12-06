@@ -1,0 +1,118 @@
+# Static site for the primer (ROADMAP P2). The Markdown in the repository is the only source:
+# website/hooks.py reads README.md, docs/, labs/, images/ and the project pages in place and builds
+# the navigation from their front matter, so nothing here lists pages by hand.
+#
+#   pip install -r website/requirements.txt
+#   mkdocs serve              # preview at http://127.0.0.1:8000, reloads on save
+#   mkdocs build --strict     # writes build/site; fails on a broken link (CI runs this)
+
+site_name: AI System Design Primer
+site_description: >-
+  Learn how to design systems built on large language models: the trade-offs, the components and
+  the patterns that have converged across the industry.
+site_url: https://daneb.github.io/ai-system-design-primer/
+repo_url: https://github.com/daneb/ai-system-design-primer
+repo_name: daneb/ai-system-design-primer
+edit_uri: edit/master/
+copyright: Content <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · Code MIT
+
+# Site-only assets (stylesheet, script, favicon). The pages themselves come from the repository root.
+docs_dir: website/assets
+site_dir: build/site
+# Plain .html URLs keep every relative link in the source, including the <picture> elements, valid.
+use_directory_urls: false
+
+hooks:
+  - website/hooks.py
+
+watch:
+  - README.md
+  - docs
+  - labs
+  - images
+  - adr
+  - website
+  - scripts/primer.py
+
+theme:
+  name: material
+  language: en
+  favicon: favicon.svg
+  icon:
+    logo: material/graph-outline
+    repo: material/source-branch
+    edit: material/pencil-outline
+  font:
+    text: Inter
+    code: JetBrains Mono
+  palette:
+    - media: "(prefers-color-scheme)"
+      toggle:
+        icon: material/brightness-auto
+        name: Switch to light mode
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/weather-sunny
+        name: Switch to dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/weather-night
+        name: Switch to system preference
+  features:
+    - navigation.tabs
+    - navigation.tabs.sticky
+    - navigation.top
+    - navigation.footer
+    - navigation.tracking
+    - toc.follow
+    - search.suggest
+    - search.highlight
+    - search.share
+    - content.action.edit
+    - content.code.copy
+    - content.tooltips
+
+extra:
+  generator: false
+
+extra_css:
+  - stylesheets/site.css
+extra_javascript:
+  - javascripts/site.js
+
+plugins:
+  - search
+
+markdown_extensions:
+  - abbr
+  - admonition
+  - attr_list
+  - def_list
+  - footnotes
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+      # GitHub-style anchors, so in-page links written for GitHub resolve on the site too.
+      slugify: !!python/object/apply:pymdownx.slugs.slugify
+        kwds:
+          case: lower
+  - pymdownx.details
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.inlinehilite
+  - pymdownx.superfences
+  - pymdownx.tasklist:
+      custom_checkbox: true
+
+validation:
+  omitted_files: info
+  absolute_links: info
+  unrecognized_links: warn
+  anchors: warn

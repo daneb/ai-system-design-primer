@@ -1,0 +1,11 @@
+# Static site dependencies, pinned so every machine and CI build renders the same HTML.
+# The generator, its theme, and the libraries that shape the output (Markdown parsing, extensions,
+# code highlighting, templates). Everything else follows from these.
+#   python3 -m venv .venv && .venv/bin/pip install -r website/requirements.txt
+#   .venv/bin/mkdocs serve
+mkdocs==1.6.1
+mkdocs-material==9.8.2
+Markdown==3.11.4
+pymdown-extensions==13.1.2
+Pygments==2.21.0
+Jinja2==3.1.6

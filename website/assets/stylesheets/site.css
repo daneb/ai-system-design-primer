@@ -1,0 +1,358 @@
+/* AI System Design Primer: site theme on top of Material for MkDocs.
+   Accents are the diagram palette from STYLE.md § Diagrams (indigo model, green tool, amber data,
+   slate human, red untrusted, violet control), so the pages and the diagrams read as one system. */
+
+:root {
+  --asdp-indigo: #4F46E5;
+  --asdp-indigo-dark: #3730A3;
+  --asdp-indigo-soft: #EEF2FF;
+  --asdp-green: #059669;
+  --asdp-green-soft: #ECFDF5;
+  --asdp-green-ink: #064E3B;
+  --asdp-amber: #D97706;
+  --asdp-amber-soft: #FFFBEB;
+  --asdp-amber-ink: #78350F;
+  --asdp-violet: #7C3AED;
+  --asdp-violet-soft: #F5F3FF;
+  --asdp-violet-ink: #3B0764;
+  --asdp-red: #DC2626;
+  --asdp-red-soft: #FEF2F2;
+  --asdp-red-ink: #7F1D1D;
+  --asdp-slate: #475569;
+  --asdp-slate-soft: #F1F5F9;
+  --asdp-slate-ink: #0F172A;
+  --asdp-rule: #E2E8F0;
+  --asdp-header-bg: #FFFFFF;
+  --asdp-header-fg: #0F172A;
+  --asdp-muted: #64748B;
+  --asdp-card-bg: #FFFFFF;
+}
+
+/* Light scheme */
+[data-md-color-scheme="default"] {
+  --md-primary-fg-color: var(--asdp-indigo);
+  --md-primary-fg-color--light: #6366F1;
+  --md-primary-fg-color--dark: var(--asdp-indigo-dark);
+  --md-primary-bg-color: #FFFFFF;
+  --md-accent-fg-color: var(--asdp-violet);
+  --md-accent-fg-color--transparent: rgba(124, 58, 237, 0.08);
+  --md-accent-bg-color: #FFFFFF;
+  --md-typeset-a-color: #4338CA;
+  --md-default-fg-color: #1E293B;
+  --md-default-fg-color--light: #475569;
+  --md-default-fg-color--lighter: #94A3B8;
+  --md-code-bg-color: #F8FAFC;
+}
+
+/* Dark scheme */
+[data-md-color-scheme="slate"] {
+  --md-hue: 228;
+  --md-primary-fg-color: #818CF8;
+  --md-primary-fg-color--light: #A5B4FC;
+  --md-primary-fg-color--dark: var(--asdp-indigo);
+  --md-primary-bg-color: #0B1020;
+  --md-accent-fg-color: #A78BFA;
+  --md-accent-fg-color--transparent: rgba(167, 139, 250, 0.12);
+  --md-accent-bg-color: #0B1020;
+  --md-typeset-a-color: #A5B4FC;
+  --md-default-bg-color: #0F1424;
+  --md-code-bg-color: #161C30;
+  --asdp-rule: #263049;
+  --asdp-header-bg: #0F1424;
+  --asdp-header-fg: #E2E8F0;
+  --asdp-muted: #94A3B8;
+  --asdp-card-bg: #141A2E;
+  --asdp-indigo-soft: rgba(129, 140, 248, 0.14);
+  --asdp-green-soft: rgba(16, 185, 129, 0.14);
+  --asdp-green-ink: #6EE7B7;
+  --asdp-amber-soft: rgba(245, 158, 11, 0.14);
+  --asdp-amber-ink: #FCD34D;
+  --asdp-violet-soft: rgba(167, 139, 250, 0.14);
+  --asdp-violet-ink: #C4B5FD;
+  --asdp-red-soft: rgba(248, 113, 113, 0.14);
+  --asdp-red-ink: #FCA5A5;
+  --asdp-slate-soft: rgba(148, 163, 184, 0.14);
+  --asdp-slate-ink: #CBD5E1;
+}
+
+/* Header and tabs: quiet, with the indigo kept for links and the active tab. */
+.md-header,
+.md-tabs {
+  background-color: var(--asdp-header-bg);
+  color: var(--asdp-header-fg);
+}
+.md-header {
+  box-shadow: none;
+  border-bottom: 1px solid var(--asdp-rule);
+}
+.md-header--shadow {
+  box-shadow: 0 1px 8px rgba(15, 23, 42, 0.06);
+}
+.md-header__title {
+  font-weight: 650;
+  letter-spacing: -0.01em;
+}
+.md-header__button.md-logo {
+  color: var(--md-primary-fg-color);
+}
+.md-tabs {
+  border-bottom: 1px solid var(--asdp-rule);
+}
+.md-tabs__link {
+  opacity: 1;
+  color: var(--asdp-muted);
+  font-weight: 500;
+}
+.md-tabs__item--active .md-tabs__link,
+.md-tabs__link:hover {
+  color: var(--md-primary-fg-color);
+}
+.md-tabs__item--active .md-tabs__link {
+  box-shadow: inset 0 -2px 0 var(--md-primary-fg-color);
+  padding-bottom: 0.5rem;
+}
+.md-search__form {
+  background-color: var(--asdp-slate-soft);
+  border-radius: 0.4rem;
+}
+.md-search__input {
+  color: var(--asdp-header-fg);
+}
+.md-search__input::placeholder,
+.md-search__icon {
+  color: var(--asdp-muted);
+}
+.md-source {
+  color: var(--asdp-muted);
+}
+
+/* Typography */
+.md-typeset {
+  font-size: 0.82rem;
+  line-height: 1.7;
+}
+.md-typeset h1 {
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--md-default-fg-color);
+  margin-bottom: 0.6em;
+}
+.md-typeset h2 {
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  padding-top: 0.6em;
+  border-top: 1px solid var(--asdp-rule);
+}
+.md-typeset h3 {
+  font-weight: 600;
+}
+.md-typeset a {
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
+  text-underline-offset: 0.18em;
+}
+.md-typeset a:hover {
+  text-decoration-color: currentColor;
+}
+.md-typeset a.headerlink,
+.md-typeset .asdp-view,
+.md-typeset .md-button {
+  text-decoration: none;
+}
+.md-typeset code {
+  border-radius: 0.25rem;
+}
+.md-typeset blockquote {
+  border-left: 3px solid var(--md-primary-fg-color);
+  color: var(--md-default-fg-color--light);
+}
+
+/* Diagrams and charts: rendered on white, so they keep their colours in dark mode too. */
+.md-typeset p > img[src$=".svg"],
+.md-typeset picture img {
+  display: block;
+  margin: 1rem auto;
+  max-width: 100%;
+  height: auto;
+  border-radius: 0.5rem;
+}
+[data-md-color-scheme="slate"] .md-typeset p > img[src$=".svg"],
+[data-md-color-scheme="slate"] .md-typeset picture img {
+  background: #FFFFFF;
+  padding: 0.6rem;
+}
+.md-typeset p > a > img[src^="https://img.shields.io"],
+.md-typeset p > a > img[src*="/badge.svg"] {
+  display: inline;
+  margin: 0 0.2rem 0 0;
+  padding: 0;
+  background: none;
+  border-radius: 0;
+}
+
+/* Tables: full width where they fit, scroll sideways where they don't (Material wraps them). */
+.md-typeset table:not([class]) {
+  font-size: 0.74rem;
+  border: 1px solid var(--asdp-rule);
+  border-radius: 0.4rem;
+  box-shadow: none;
+}
+.md-typeset table:not([class]) th {
+  background-color: var(--asdp-slate-soft);
+  font-weight: 600;
+}
+.md-typeset table:not([class]) td,
+.md-typeset table:not([class]) th {
+  border-color: var(--asdp-rule);
+  vertical-align: top;
+}
+
+/* Under each H1: Primer / Deep dive / Lab switch, then maturity, status and review dates. */
+.asdp-pagehead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 1rem;
+  margin: -0.2rem 0 1.4rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--asdp-rule);
+}
+.asdp-views {
+  display: inline-flex;
+  padding: 0.15rem;
+  border: 1px solid var(--asdp-rule);
+  border-radius: 999px;
+  background: var(--asdp-slate-soft);
+}
+.md-typeset .asdp-view {
+  padding: 0.2rem 0.85rem;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  line-height: 1.6;
+  color: var(--asdp-muted);
+}
+.md-typeset a.asdp-view:hover {
+  color: var(--md-primary-fg-color);
+}
+.md-typeset .asdp-view.is-active {
+  background: var(--md-default-bg-color);
+  color: var(--md-primary-fg-color);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.12);
+}
+.asdp-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 0.6rem;
+  font-size: 0.7rem;
+  color: var(--asdp-muted);
+}
+.asdp-badge {
+  display: inline-block;
+  padding: 0.05rem 0.55rem;
+  border: 1px solid;
+  border-radius: 0.3rem;
+  font-weight: 650;
+  font-size: 0.68rem;
+  line-height: 1.6;
+  white-space: nowrap;
+}
+.asdp-badge__label {
+  font-weight: 500;
+}
+.asdp-badge--stable { color: var(--asdp-green-ink); background: var(--asdp-green-soft); border-color: var(--asdp-green); }
+.asdp-badge--mixed { color: var(--asdp-amber-ink); background: var(--asdp-amber-soft); border-color: var(--asdp-amber); }
+.asdp-badge--frontier { color: var(--asdp-violet-ink); background: var(--asdp-violet-soft); border-color: var(--asdp-violet); }
+.asdp-badge--speculative { color: var(--asdp-red-ink); background: var(--asdp-red-soft); border-color: var(--asdp-red); border-style: dashed; }
+.asdp-badge--status { color: var(--asdp-slate-ink); background: var(--asdp-slate-soft); border-color: var(--asdp-slate); border-style: dashed; }
+
+/* Flashcards */
+.md-typeset .asdp-cards__intro {
+  color: var(--asdp-muted);
+  font-size: 0.74rem;
+  margin-bottom: 0.4rem;
+}
+.md-typeset .asdp-cards__toggle {
+  font-size: 0.68rem;
+  padding: 0.3rem 0.9rem;
+  margin: 0 0 0.6rem;
+  border-radius: 999px;
+  border-width: 1px;
+}
+.asdp-cards {
+  display: grid;
+  gap: 0.5rem;
+}
+.md-typeset details.asdp-card {
+  margin: 0;
+  font-size: 0.78rem;
+  border: 1px solid var(--asdp-rule);
+  border-left: 3px solid var(--asdp-indigo);
+  border-radius: 0.45rem;
+  background: var(--asdp-card-bg);
+  box-shadow: none;
+}
+.md-typeset details.asdp-card > summary {
+  cursor: pointer;
+  padding: 0.6rem 2.2rem 0.6rem 0.9rem;
+  font-weight: 600;
+  background: transparent;
+  border-radius: 0.45rem;
+}
+.md-typeset details.asdp-card > summary::before {
+  display: none;
+}
+.md-typeset details.asdp-card > summary::after {
+  top: 0.65rem;
+  color: var(--md-primary-fg-color);
+}
+.md-typeset details.asdp-card > summary:hover {
+  color: var(--md-primary-fg-color);
+}
+.md-typeset details.asdp-card:focus-within {
+  box-shadow: none;
+}
+.md-typeset details.asdp-card > p {
+  margin: 0;
+  padding: 0.1rem 0.9rem 0.75rem;
+  color: var(--md-default-fg-color--light);
+}
+.md-typeset details.asdp-card[open] {
+  background: var(--asdp-indigo-soft);
+}
+
+/* README's collapsed labs table */
+.md-typeset details:not([class]) {
+  border: 1px solid var(--asdp-rule);
+  border-radius: 0.45rem;
+  padding: 0.2rem 0.9rem;
+}
+.md-typeset details:not([class]) > summary {
+  cursor: pointer;
+  font-weight: 600;
+  padding: 0.4rem 0;
+}
+
+/* Sidebar */
+.md-nav__link--active,
+.md-nav__item .md-nav__link--active {
+  font-weight: 600;
+}
+.md-nav__title {
+  font-weight: 650;
+}
+
+/* Mobile: the full maturity label wraps badly, so show the code only. */
+@media screen and (max-width: 44.984375em) {
+  .asdp-badge__label {
+    display: none;
+  }
+  .md-typeset {
+    font-size: 0.8rem;
+  }
+  .md-header,
+  .md-tabs {
+    background-color: var(--asdp-header-bg);
+  }
+}

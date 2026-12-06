@@ -12,6 +12,9 @@ exclude_path = ["templates", "research"]
 # Sites that block automated checkers (they answer 403 to CI but work in a browser).
 # Before adding a site here, open the link by hand to confirm it is alive.
 exclude = [
+  # The primer's own website: it answers 404 until the owner enables Pages, and CI builds it with
+  # `mkdocs build --strict`, which checks its internal links.
+  '^https://daneb\.github\.io/ai-system-design-primer',
   '^https://help\.openai\.com/',
   '^https://(www\.)?openai\.com/',
   '^https://(www\.)?customerexperiencedive\.com/',
