@@ -45,6 +45,22 @@ jobs:
       - name: Lab charts are current
         run: git diff --exit-code --stat -- 'labs/*/result.svg' || { echo "::error::A lab chart changed when the labs ran. Run the lab with labs/requirements.txt installed and commit result.svg."; exit 1; }
 
+  site:
+    runs-on: ubuntu-latest
+    env:
+      NO_MKDOCS_2_WARNING: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: website/requirements.txt
+      - name: Install site dependencies
+        run: pip install -r website/requirements.txt
+      - name: Site builds with no broken internal links or anchors
+        run: mkdocs build --strict
+
   links:
     runs-on: ubuntu-latest
     steps:

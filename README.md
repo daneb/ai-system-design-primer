@@ -7,6 +7,9 @@
 Learn how to design systems built on large language models: the trade-offs, the components, and the
 patterns that have converged across the industry, along with the ones that are still moving.
 
+**Read it as a website:** [daneb.github.io/ai-system-design-primer](https://daneb.github.io/ai-system-design-primer/),
+with search, each topic's deep dive and lab one click away, and flashcards you open one at a time.
+
 <picture>
   <source media="(prefers-reduced-motion: reduce)" srcset="images/readme.svg">
   <img src="images/anim/readme.svg" alt="Animated: a request travels from the user through the gateway (3.1), input guardrails (3.2) and context engineering (3.3), then retrieval (3.4 to 3.6) and a workflow or agent (3.9 to 3.11), reaches the model layer (3.7, 3.8), and returns through output checks (3.12) to the user. Caching, asynchronism, evals, observability and security (3.13 to 3.17) support the whole path.">

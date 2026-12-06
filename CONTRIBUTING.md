@@ -29,6 +29,22 @@ Read [STYLE.md](STYLE.md) first: it sets the audience, voice, length budgets and
 5. If the section has a lab, follow [labs/README.md](labs/README.md) and
    [templates/lab.md](templates/lab.md): prediction first, seeded, results pasted from the run.
 
+## Previewing the website
+
+The [website](https://daneb.github.io/ai-system-design-primer/) is built from the same Markdown with
+MkDocs ([mkdocs.yml](mkdocs.yml), [website/](website/)); there is nothing extra to edit. To preview a
+change:
+
+```sh
+python3 -m venv .venv && .venv/bin/pip install -r website/requirements.txt
+.venv/bin/mkdocs serve           # http://127.0.0.1:8000/ai-system-design-primer/, reloads on save
+.venv/bin/mkdocs build --strict  # writes build/site; fails on a broken link or anchor, as CI does
+```
+
+New sections, deep dives and labs appear in the site's navigation on their own, from front matter.
+Links work as they do on GitHub; links to files that aren't pages (lab scripts, templates) point to
+the repository.
+
 ## Rules for content
 
 - **Primary sources first.** Cite the paper, spec, or vendor engineering post, not a summary of it.

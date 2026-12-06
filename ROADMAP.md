@@ -126,8 +126,14 @@ plain, inconsistent in layout and rendered differently by every viewer.
   Gulli and Fowler names against their sources.
 - [ ] **New solved designs** from 4.8, in order of reader value: real-time voice agent, deep-research
   agent, web-grounded answer engine. (Text-to-SQL done 2026-12-06: 4.10.)
-- [ ] **Static site** (for example MkDocs) with search, rendered diagrams and the deep dives side by
-  side; keep Markdown in the repository as the source.
+- [x] **Static site** (for example MkDocs) with search, rendered diagrams and the deep dives side by
+  side; keep Markdown in the repository as the source. *Done 2026-12-06:* MkDocs with the Material
+  theme, published to GitHub Pages by `.github/workflows/pages.yml` and built with `--strict` on every
+  pull request. `website/hooks.py` reads the repository in place (no copies, no source edits), builds
+  the nav from front matter, adds a Primer / Deep dive / Lab switch and a maturity line under each
+  title, and renders flashcards as cards to open. *Watch:* Material for MkDocs reaches end of life
+  on 5 May 2027; the pinned build keeps working, and its successor Zensical reads `mkdocs.yml` but
+  does not yet run hooks. Revisit when Zensical's module API ships.
 - [ ] **Interactive labs** (notebooks) alongside the scripts.
 - [ ] **Printable PDF** of the primer pages.
 - [ ] **Translations,** once the structure is stable.
