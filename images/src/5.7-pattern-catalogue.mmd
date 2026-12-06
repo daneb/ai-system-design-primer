@@ -1,0 +1,14 @@
+%% alt: Start with basic retrieval and run evals on real questions. For each failing question, find the stage that failed and add only the pattern for that stage: chunking and enrichment when the passage was split badly or lost its context, hybrid search or query rewriting when it exists but wasn't found, reranking when it was found but ranked too low, agentic retrieval when the answer needs several dependent lookups, and citations with a grounding check when the answer isn't supported. Then run the evals again and keep the change only if it helped.
+flowchart TB
+  S[Basic retrieval 3.4] --> E[Evals on real questions 3.15]
+  E --> Q{Which stage failed?}
+  Q -->|split badly,<br/>lost context| C[Chunking and<br/>enrichment]
+  Q -->|exists,<br/>not found| H[Hybrid search,<br/>query rewriting]
+  Q -->|found,<br/>ranked low| R[Reranking]
+  Q -->|needs several<br/>lookups| A[Agentic retrieval<br/>3.5]
+  Q -->|answer not<br/>supported| G[Citations,<br/>grounding check 3.12]
+  C --> K[Run the evals again;<br/>keep what helped]
+  H --> K
+  R --> K
+  A --> K
+  G --> K

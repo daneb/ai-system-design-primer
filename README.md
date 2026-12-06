@@ -20,6 +20,7 @@ patterns that have converged across the industry, along with the ones that are s
 | New to building on models | [Orientation](docs/0-orientation/0-orientation.md) and the foundations [0.1](docs/0-orientation/0.1-tokens-context-and-sampling.md)–[0.3](docs/0-orientation/0.3-tool-calling.md), then the [trade-offs](#index-of-ai-system-design-topics) in Part 2 |
 | Preparing for an interview or design review | The [method](docs/1-method/1-method.md), two [solved designs](#ai-system-design-questions-with-solutions), then the [practice questions](docs/4-solved-designs/4.8-unsolved-questions.md); pace yourself with the [study guide](#study-guide) |
 | Building a system now | The [component](#index-of-ai-system-design-topics) you need and its deep dive, the [numbers](docs/5-appendix/5.1-numbers.md) and the [cloud mapping](docs/5-appendix/5.2-cloud-mapping.md) |
+| Looking for a pattern (RAG, agents, guardrails…) | The [pattern catalogue](docs/5-appendix/5.7-pattern-catalogue.md): start from the problem, find the pattern and the section that teaches it |
 | Reviewing risk or security | [2.4 Capability vs security](docs/2-trade-offs/2.4-capability-vs-security.md), [3.2](docs/3-components/3.2-input-guardrails.md), [3.12](docs/3-components/3.12-output-guardrails.md), [3.17](docs/3-components/3.17-security.md) and the [governance crosswalk](docs/5-appendix/5.4-governance-crosswalk.md) |
 
 ## Motivation
@@ -115,6 +116,8 @@ are recorded in [adr/](adr/). Work still to do is in [ROADMAP.md](ROADMAP.md).
 >
 > Each section links to its deep dive. Maturity is marked `S` (stable core), `S/F` (stable concept,
 > volatile specifics) or `F` (frontier, expect rewrites).
+>
+> Looking for a pattern by the problem it solves? Use the [pattern catalogue](docs/5-appendix/5.7-pattern-catalogue.md).
 
 <!-- toc:start -->
 **Part 0: Orientation**
@@ -180,6 +183,7 @@ are recorded in [adr/](adr/). Work still to do is in [ROADMAP.md](ROADMAP.md).
 - [5.4 Governance crosswalk: OWASP, FINOS, EU AI Act](docs/5-appendix/5.4-governance-crosswalk.md) `F`
 - [5.5 Real-world architectures and engineering blogs](docs/5-appendix/5.5-real-world-architectures.md) `F`
 - [5.6 Glossary](docs/5-appendix/5.6-glossary.md) `S`
+- [5.7 Pattern catalogue: find a pattern by the problem it solves](docs/5-appendix/5.7-pattern-catalogue.md) `S/F`
 <!-- toc:end -->
 
 ## Study guide
@@ -248,6 +252,8 @@ More practice: [additional design questions](docs/4-solved-designs/4.8-unsolved-
 - [Real-world architectures](docs/5-appendix/5.5-real-world-architectures.md): engineering write-ups
   and independent studies.
 - [Glossary](docs/5-appendix/5.6-glossary.md) and changelog.
+- [Pattern catalogue](docs/5-appendix/5.7-pattern-catalogue.md): RAG, agent, safety, cost and serving
+  patterns, keyed by the problem each one solves.
 
 ## How this primer differs from the original, and from a blog post
 
@@ -271,7 +277,7 @@ More practice: [additional design questions](docs/4-solved-designs/4.8-unsolved-
 | Part 2: Trade-offs | 7 | 0 | 7 |
 | Part 3: Components, in request order | 19 | 1 | 18 |
 | Part 4: Solved designs | 9 | 1 | 8 |
-| Part 5: Appendix | 6 | 0 | 6 |
+| Part 5: Appendix | 7 | 1 | 6 |
 <!-- status:end -->
 
 See [ROADMAP.md](ROADMAP.md) for what's next and [PLAN.md](PLAN.md) for the build plan and the

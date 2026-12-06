@@ -133,6 +133,16 @@ plain, inconsistent in layout and rendered differently by every viewer.
 - [ ] **Translations,** once the structure is stable.
 - [ ] **Author review of 3.19 Agent harness and 4.9 Design a software factory** (added 2026-12-05 as drafts). *Check:* status moves to review.
 - [ ] **Lab 3.19:** ablate one harness component at a time (forced verification, locked tests, progress file) on a toy task suite, with the model fixed.
+- [ ] **Pattern catalogue follow-ups** (research: `research/Pattern catalogue research (2026-12-06).md`).
+  *Done 2026-12-06:* 5.7 Pattern catalogue (draft). Next, in order:
+  - [ ] Author review of 5.7. *Check:* status moves to review.
+  - [ ] **3.20 Retrieval over graphs and structured data** (GraphRAG, knowledge graphs, text-to-SQL), primer,
+    deep dive and lab; then move its rows from "Not taught yet" into the 5.7 tables.
+  - [ ] **3.4 deep dive:** late chunking, multi-query with fusion, late interaction, each marked frontier.
+  - [ ] **Agent additions:** code as action and plan-and-execute as a way to structure work (3.9 or 3.19
+    deep dive); the name "swarm" (3.10); Google's agent pattern names in 5.3.
+  - [ ] **Long-document summarisation** (merge vs running summary) in the 2.3 deep dive.
+  - [ ] **4.10 Design a text-to-SQL analytics assistant**, after 3.20.
 - [ ] **Add real-world architectures** to 5.5 as teams publish write-ups with scale and lessons.
 
 ## How items move

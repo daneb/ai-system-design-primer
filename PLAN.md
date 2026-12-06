@@ -17,7 +17,8 @@ frontier that must be dated and rewritten on a schedule. The hard part is stayin
   TSV and as an Anki package.
 - **CI** checks front matter, review dates, the README, diagrams, links, flashcards and every lab.
 - **Since the first release (2026-12-05):** 3.19 Agent harness and 4.9 Design a software factory added as drafts,
-  with Lab 4.9; 3.9 extended with agent definitions and the agency spectrum. 26 claims now open.
+  with Lab 4.9; 3.9 extended with agent definitions and the agency spectrum. 5.7 Pattern catalogue added as a
+  draft (2026-12-06), with the research behind it in `research/`. 27 claims now open.
 
 ## Definition of done for a section
 
@@ -109,6 +110,7 @@ last. Each section followed the definition of done above.
 - [x] **5.3** Pattern crosswalk — published (2 open items)
 - [x] **5.4** Governance crosswalk: OWASP, FINOS, EU AI Act
 - [x] **5.5** Real-world architectures and engineering blogs — published
+- [ ] **5.7** Pattern catalogue — draft (2026-12-06), awaiting author review
 
 ## Verification debt
 
@@ -132,7 +134,7 @@ below has one of four kinds, which says what it takes to clear it:
 
 | Kind | Meaning | To clear it | Open |
 |---|---|---|---|
-| Second-hand | Known only from a blog, summary, search snippet, aggregator or vendor claim | Find and read the primary source | 9 |
+| Second-hand | Known only from a blog, summary, search snippet, aggregator or vendor claim | Find and read the primary source | 10 |
 | Source not read | The primary source exists, but the relevant part hasn't been read in full | Read it | 8 |
 | Not researched | Nobody has looked yet, often a cloud-mapping cell or a newer development | Research it | 6 |
 | Needs an expert | A judgement, such as how a regulation applies, that a source can't settle | Ask a qualified reviewer, such as legal or compliance | 3 |
@@ -176,6 +178,7 @@ or fewer rows name it.
 | DORA 2025: share of respondents using AI (~90%), sample (~5,000), throughput up and instability still up | Second-hand | Amplifier thesis read on dora.dev; figures from Google's announcement and press via search; full report not read | 4.9 |
 | Published software factories (StrongDM rules and scenarios; OpenAI ~1M lines, ~1,500 PRs) | Second-hand | Read first-party, but they are vendor self-reports with no outcome data; no independent replication exists | 4.9 |
 | Whether automated holdout validation satisfies independent-review controls (SOX change management, PCI DSS secure development) | Needs an expert | Primer's reading; ask audit | 4.9 |
+| "Not taught yet" evidence: Spider 2.0 best agent about a fifth of tasks (21.3%); GraphRAG helps multi-hop, loses on fact lookup, costs more to build | Second-hand | Spider 2.0 from the ICLR abstract via search; Han et al. main tables read, cost table and GraphRAG-Bench results only via a summary (see `research/Pattern catalogue research (2026-12-06).md`). Clear when writing 3.20 | 5.7 |
 
 ## Research gaps
 
