@@ -12,7 +12,7 @@ python3 -m venv .venv && .venv/bin/pip install -r labs/requirements.txt
 .venv/bin/python scripts/primer.py labs                  # every lab, as CI runs them
 ```
 
-Seventeen labs need only the standard library. Fifteen need numpy. matplotlib only draws the
+Eighteen labs need only the standard library. Fifteen need numpy. matplotlib only draws the
 `result.svg` charts; without it a lab still prints its tables and says the chart was skipped.
 
 `primer.py labs` fails if a lab exits with an error or a chart is missing. It warns when a number in a

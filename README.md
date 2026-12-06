@@ -63,7 +63,7 @@ library only, with the prediction written down before the run and an honest note
 How to run them (`pip install -r labs/requirements.txt`) and how to add one: [labs/README.md](labs/README.md).
 
 <details>
-<summary>All 32 labs</summary>
+<summary>All 33 labs</summary>
 
 | Lab | Question |
 |---|---|
@@ -93,6 +93,7 @@ How to run them (`pip install -r labs/requirements.txt`) and how to add one: [la
 | [3.16](labs/3.16-observability/README.md) | Which agent traces should you keep? |
 | [3.17](labs/3.17-security/README.md) | Pin your tools, and see what pinning can't see |
 | [3.18](labs/3.18-model-adaptation/README.md) | What LoRA trains, and when a fine-tune pays for itself |
+| [3.20](labs/3.20-graph-and-structured-retrieval/README.md) | When does a graph beat plain retrieval? |
 | [4.1](labs/4.1-inference-api/README.md) | How many accelerators does a self-hosted inference API need? |
 | [4.2](labs/4.2-enterprise-rag/README.md) | Where the money goes in an enterprise RAG assistant |
 | [4.4](labs/4.4-document-review/README.md) | What 98% recall costs in lawyer time |
@@ -163,6 +164,7 @@ are recorded in [adr/](adr/). Work still to do is in [ROADMAP.md](ROADMAP.md).
 - [3.17 Security](docs/3-components/3.17-security.md) `S/F` · [deep dive](docs/deep-dives/3.17-security.md)
 - [3.18 Model adaptation](docs/3-components/3.18-model-adaptation.md) `S` · [deep dive](docs/deep-dives/3.18-model-adaptation.md)
 - [3.19 Agent harness](docs/3-components/3.19-agent-harness.md) `F` · [deep dive](docs/deep-dives/3.19-agent-harness.md)
+- [3.20 Retrieval over graphs and structured data](docs/3-components/3.20-graph-and-structured-retrieval.md) `F` · [deep dive](docs/deep-dives/3.20-graph-and-structured-retrieval.md)
 
 **Part 4: Solved designs**
 
@@ -276,7 +278,7 @@ More practice: [additional design questions](docs/4-solved-designs/4.8-unsolved-
 | Part 0: Orientation | 4 | 0 | 4 |
 | Part 1: Method | 1 | 0 | 1 |
 | Part 2: Trade-offs | 7 | 0 | 7 |
-| Part 3: Components, in request order | 19 | 1 | 18 |
+| Part 3: Components, in request order | 20 | 2 | 18 |
 | Part 4: Solved designs | 9 | 1 | 8 |
 | Part 5: Appendix | 7 | 1 | 6 |
 <!-- status:end -->

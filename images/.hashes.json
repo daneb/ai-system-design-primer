@@ -22,6 +22,7 @@
  "3.18-model-adaptation.mmd": "26bcb09279c97b89",
  "3.19-agent-harness.mmd": "516a85f13ced73f9",
  "3.2-input-guardrails.mmd": "619145227ba85de2",
+ "3.20-graph-and-structured-retrieval.mmd": "36ae7167ff307633",
  "3.3-context-engineering.mmd": "681313814f21572c",
  "3.4-retrieval-pipeline.mmd": "a567bbe8a8de7792",
  "3.5-agentic-retrieval.mmd": "1c494f34bdf3fd22",
