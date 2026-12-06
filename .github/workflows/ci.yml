@@ -39,9 +39,11 @@ jobs:
         with:
           python-version: "3.12"
       - name: Install lab dependencies
-        run: pip install numpy matplotlib
+        run: pip install -r labs/requirements.txt
       - name: Every lab runs
         run: python3 scripts/primer.py labs
+      - name: Lab charts are current
+        run: git diff --exit-code --stat -- 'labs/*/result.svg' || { echo "::error::A lab chart changed when the labs ran. Run the lab with labs/requirements.txt installed and commit result.svg."; exit 1; }
 
   links:
     runs-on: ubuntu-latest

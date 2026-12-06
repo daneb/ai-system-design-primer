@@ -7,7 +7,7 @@ Part 2: sample a 40-token "answer" from a fixed set of next-token probabilities 
 temperatures and see how often two runs agree.
 Standard library only; seeded.
 """
-import math, pathlib, random, re
+import math, pathlib, random, re, sys
 from collections import Counter
 
 random.seed(1)
@@ -15,9 +15,17 @@ ROOT = pathlib.Path(__file__).resolve().parents[2]
 MERGES = 1000
 
 # ---- Part 1: train BPE on the English pages of Parts 2 and 3 -----------------------------------
-text = " ".join(p.read_text(encoding="utf-8") for d in ("2-trade-offs", "3-components")
-                for p in sorted((ROOT / "docs" / d).glob("*.md")))
-text = re.sub(r"\(https?://[^)]*\)|`[^`]*`|[#*|>\[\]]", " ", text)
+# corpus.txt is a frozen snapshot of those pages (as of 2026-11-02, commit 90a6b57), so the results
+# don't drift each time the primer grows. `python3 tokens.py --refresh-corpus` rebuilds it from the
+# current pages; do that only on purpose, then update the README and section 0.1 with the new numbers.
+CORPUS = pathlib.Path(__file__).with_name("corpus.txt")
+if "--refresh-corpus" in sys.argv:
+    live = " ".join(p.read_text(encoding="utf-8") for d in ("2-trade-offs", "3-components")
+                    for p in sorted((ROOT / "docs" / d).glob("*.md")))
+    live = re.sub(r"\(https?://[^)]*\)|`[^`]*`|[#*|>\[\]]", " ", live)
+    CORPUS.write_text(re.sub(r"[ \t]+", " ", live), encoding="utf-8")
+    print(f"corpus.txt rebuilt from the current pages ({len(live.split()):,} words)\n")
+text = CORPUS.read_text(encoding="utf-8")
 WORD = re.compile(r" ?[A-Za-z]+| ?\d| ?[^\sA-Za-z\d]")      # words keep their leading space
 
 def words(s):

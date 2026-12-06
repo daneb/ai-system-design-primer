@@ -31,11 +31,12 @@ confidence bound to clear the target will be safe but expensive.
 | 300 | measured ≥ target | 19% | 2.8 | medium-b (44%) |
 | 300 | lower bound ≥ target | 0% | 8.2 | large (71%) |
 | 1000 | measured ≥ target | 4% | 2.9 | medium-b (50%) |
-| 1000 | lower bound ≥ target | 0% | 6.4 | medium-a (56%) |
+| 1000 | lower bound ≥ target | 0% | 6.4 | medium-a (55%) |
 | 3000 | measured ≥ target | 0% | 3.0 | medium-b (51%) |
 | 3000 | lower bound ≥ target | 0% | 4.3 | medium-a (92%) |
 
-Prediction held.
+Prediction held. Re-run on 2026-12-06 with the pinned `labs/requirements.txt`: one cell moved from
+56% to 55%, which changes no conclusion.
 
 ## What it shows
 

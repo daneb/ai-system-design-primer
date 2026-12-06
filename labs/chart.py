@@ -5,8 +5,14 @@ Style follows STYLE.md (Lab charts): white surface, recessive grid, 2 px lines, 
 in the fixed categorical order, a legend for two or more series plus direct labels at the line ends,
 text in text colours (never the series colour), and an optional dashed reference line.
 Output is deterministic (fixed SVG id salt, no timestamp) so re-running a lab doesn't churn git.
+Text is laid out with DejaVu Sans, which ships inside matplotlib, so every machine measures it the same
+way; the SVG then names the display font stack, so browsers still draw Inter or Helvetica when they
+have it. Pin matplotlib with labs/requirements.txt to get byte-identical charts.
 """
 import pathlib
+
+LAYOUT_FONT = "DejaVu Sans"                           # bundled with matplotlib: same metrics everywhere
+DISPLAY_FONTS = "'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif"
 
 SERIES = ["#2a78d6", "#eb6834", "#1baf7a"]          # blue, orange, aqua: all-pairs safe as a set of three
 TEXT, TEXT_2, GRID, AXIS, REF = "#0b0b0b", "#52514e", "#e7e6e2", "#bdbcb6", "#7a7974"
@@ -27,7 +33,7 @@ def line_chart(path, x, series, *, title, xlabel, ylabel, logx=False, logy=False
     plt.rcParams.update({
         "svg.fonttype": "none", "svg.hashsalt": "ai-system-design-primer",
         "font.family": "sans-serif",
-        "font.sans-serif": ["Inter", "Helvetica Neue", "Helvetica", "Arial", "DejaVu Sans"],
+        "font.sans-serif": [LAYOUT_FONT],
         "font.size": 10, "axes.edgecolor": AXIS, "axes.labelcolor": TEXT_2,
         "xtick.color": TEXT_2, "ytick.color": TEXT_2, "text.color": TEXT,
     })
@@ -81,4 +87,7 @@ def line_chart(path, x, series, *, title, xlabel, ylabel, logx=False, logy=False
                         annotation_clip=False)
     fig.savefig(path, format="svg", metadata={"Date": None, "Creator": None})
     plt.close(fig)
+    svg = pathlib.Path(path)
+    svg.write_text(svg.read_text(encoding="utf-8").replace(
+        f"font-family: '{LAYOUT_FONT}', sans-serif", f"font-family: {DISPLAY_FONTS}"), encoding="utf-8")
     print(f"\nChart written to {pathlib.Path(path).name}")

@@ -450,6 +450,20 @@ def cmd_anki(args):
     return 1 if problems else 0
 
 
+def stale_result_numbers(readme, output):
+    """Numbers in a lab README's Result tables (label column excluded) that the lab no longer prints."""
+    if not readme.exists():
+        return []
+    m = re.search(r"^## Result.*?\n(.*?)(?=^## |\Z)", readme.read_text(encoding="utf-8"), re.S | re.M)
+    if not m:
+        return []
+    printed = output.replace(",", "")
+    cells = [c for line in m.group(1).splitlines() if line.startswith("|") and not line.startswith("|---")
+             for c in line.strip("|").split("|")[1:]]
+    nums = {n for c in cells for n in re.findall(r"(?<![\w.])\d[\d,]*\.\d+|(?<![\w.])\d{2,}[\d,]*", c)}
+    return sorted(n for n in nums if n.replace(",", "") not in printed)
+
+
 def cmd_labs(args):
     """Run every lab script from its own folder; fail if any exits non-zero."""
     import subprocess
@@ -462,6 +476,11 @@ def cmd_labs(args):
         if r.returncode != 0:
             failed += 1
             print(r.stderr[-2000:])
+        else:
+            stale = stale_result_numbers(script.parent / "README.md", r.stdout)
+            if stale:
+                print(f"{'warning':<12} {script.parent.name}/README.md result numbers not in the output "
+                      f"(re-run and update the README?): {', '.join(stale[:8])}")
     print(f"{len(scripts) - failed}/{len(scripts)} labs ran")
     charts = 0
     for script in scripts:

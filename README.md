@@ -60,6 +60,7 @@ maturity, so you can study one part, or suspend `maturity::frontier` cards when 
 
 Most topics come with a small, runnable lab: a simulation or calculation, numpy or the standard
 library only, with the prediction written down before the run and an honest note when it was wrong.
+How to run them (`pip install -r labs/requirements.txt`) and how to add one: [labs/README.md](labs/README.md).
 
 <details>
 <summary>All 32 labs</summary>
