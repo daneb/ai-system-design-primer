@@ -22,3 +22,30 @@ document.addEventListener("DOMContentLoaded", function () {
     deck.parentNode.insertBefore(button, deck);
   });
 });
+
+// Diagrams: click to see one at full size; click again or press Escape to close.
+document.addEventListener("DOMContentLoaded", function () {
+  if (typeof HTMLDialogElement !== "function") return;
+  var dialog = document.createElement("dialog");
+  dialog.className = "asdp-zoom";
+  dialog.setAttribute("aria-label", "Diagram at full size");
+  var big = document.createElement("img");
+  dialog.appendChild(big);
+  dialog.addEventListener("click", function () { dialog.close(); });
+  document.body.appendChild(dialog);
+  document.querySelectorAll('.md-typeset p > img[src$=".svg"], .md-typeset picture img').forEach(function (img) {
+    if (img.closest("a")) return;
+    img.setAttribute("tabindex", "0");
+    img.setAttribute("role", "button");
+    img.title = "Show at full size";
+    var open = function () {
+      big.src = img.currentSrc || img.src;
+      big.alt = img.alt;
+      dialog.showModal();
+    };
+    img.addEventListener("click", open);
+    img.addEventListener("keydown", function (e) {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(); }
+    });
+  });
+});
