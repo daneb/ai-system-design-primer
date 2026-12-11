@@ -202,8 +202,8 @@ A: Single call, workflow, single agent, multi-agent. Start at the lowest rung th
 Q: In a retrieval-heavy assistant, which side of the token bill usually dominates, and what follows?
 A: Input tokens. Trimming retrieved context, reranking and prompt caching are the main cost levers.
 
-Q: Roughly how much more token use do agents and multi-agent systems need than chat, per Anthropic?
-A: About 4× for agents and about 15× for its multi-agent research system.
+Q: What happens to the worked example's $2,700-a-day bill if the assistant becomes an agent?
+A: At about 4× the tokens it rises to about $11,000 a day, so the agent must buy a quality gain worth that.
 
 Q: What is the lethal trifecta?
 A: Access to private data, exposure to untrusted content, and the ability to communicate externally. With all three, prompt injection can exfiltrate data.
