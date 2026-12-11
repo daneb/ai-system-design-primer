@@ -41,12 +41,14 @@ More in the [glossary](../5-appendix/5.6-glossary.md).
 Ask until you can write these down:
 
 **Use cases and users**
+
 - Who uses it, and for what decisions? Who is harmed if an answer is wrong?
 - What is in scope, and what is explicitly out?
 - What does the system read (documents, databases, the web) and what can it change (send, write,
   execute)?
 
 **Constraints**
+
 - Volume: users, requests per user per day, peak factor.
 - Latency: time to first visible output, and end-to-end.
 - Spend: a monthly ceiling, or a cost per request.
@@ -54,6 +56,7 @@ Ask until you can write these down:
 - Regulation: is this a regulated decision, and does a human need to sign off?
 
 **Quality bar**
+
 - What does a good answer look like? Write two or three examples, and one that must be refused.
 - How will it be measured before launch: a labelled test set, a rubric scored by a model judge
   calibrated against humans, task success rate?

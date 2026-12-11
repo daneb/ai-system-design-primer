@@ -66,6 +66,7 @@ As the extraction model misses more relationships:
 
 The prediction held for lookups and two-hop questions (80% against 81% predicted), and was too kind to
 list-all questions: 22%, not 35%. Two things it missed:
+
 - **One lost edge fails every question about that city,** because they all need the same edges.
 - **The biggest city has 14 companies, above the 12-chunk cap,** so even a perfect graph got 92%.
 
