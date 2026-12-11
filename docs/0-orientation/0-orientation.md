@@ -98,11 +98,11 @@ per part, tagged by maturity so you can suspend frontier cards when a section is
 Q: Which parts of AI system design are stable, and which churn?
 A: Stable: the workflow patterns and agent loop, the retrieval pipeline, gateways, caching, evals, guardrails and the prompt-injection threat model. Churning: products, protocols and multi-agent designs.
 
-Q: What does a maturity tag of S/F mean?
-A: The concept is stable but its specifics (products, standards, numbers) are still moving; reviewed every 6 months.
+Q: Why does each section carry a maturity tag?
+A: To tell you what to learn deeply and what to treat as news: stable (S) concepts change slowly, while frontier (F) pages are rewritten every few months.
 
-Q: What does a section's last_verified date promise?
-A: That its sources and numbers were re-checked on that date; CI fails once the review_by date passes.
+Q: What does a section's last_verified date tell you as a reader?
+A: The day its sources and numbers were last checked. CI fails once its review_by date passes, so the date is a promise someone looked.
 
 ## Sources and further reading
 
