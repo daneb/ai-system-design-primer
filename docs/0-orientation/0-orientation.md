@@ -11,16 +11,6 @@ owner: "@daneb"
 
 # 0 Orientation
 
-## Key terms
-
-- **Large language model (LLM):** a model trained on large amounts of text that writes text in response to a prompt.
-- **Primer page and deep dive:** each topic has a short page to learn from and a longer reference page with provider details, numbers and controls.
-- **Maturity tag:** how settled a section is: stable (`S`), mixed (`S/F`), frontier (`F`) or speculative (`?`).
-- **last_verified / review_by:** when a section's sources were last checked, and when they must be checked again.
-- **Lab:** a small runnable script that tests a claim from the section, with the prediction written down first.
-
-More in the [glossary](../5-appendix/5.6-glossary.md).
-
 ## What this is
 
 A primer on designing systems built around large language models: gateways, retrieval, agents,
@@ -37,6 +27,16 @@ of engineers that every design decision is a trade-off:
 | 4 Solved designs | Worked end-to-end designs on a shared template | Pastebin, Twitter timeline, web crawler |
 | 5 Appendix | Reference numbers, cloud mappings, crosswalks, glossary | Latency numbers, real-world architectures |
 
+## Key terms
+
+- **Large language model (LLM):** a model trained on large amounts of text that writes text in response to a prompt.
+- **Primer page and deep dive:** each topic has a short page to learn from and a longer reference page with provider details, numbers and controls.
+- **Maturity tag:** how settled a section is: stable (`S`), mixed (`S/F`), frontier (`F`) or speculative (`?`).
+- **last_verified / review_by:** when a section's sources were last checked, and when they must be checked again.
+- **Lab:** a small runnable script that tests a claim from the section, with the prediction written down first.
+
+More in the [glossary](../5-appendix/5.6-glossary.md).
+
 ## Who it is for
 
 - **Interview candidates.** "GenAI system design" is now a recognised interview round at AI labs and
@@ -47,8 +47,9 @@ of engineers that every design decision is a trade-off:
   [0.3](0.3-tool-calling.md): they explain the terms every later page assumes.
 - **Practising engineers** building on model APIs. Parts 2 and 3, then the solved design closest to
   your system.
-- **Enterprise architects and review boards.** Every pattern has a "Risk and controls" table that maps
-  to OWASP, FINOS and EU AI Act references. Start with 3.17 Security and appendix 5.4.
+- **Enterprise architects and review boards.** Every deep dive has a "Risk and controls" table that
+  maps to OWASP, FINOS and EU AI Act references. Start with [3.17 Security](../3-components/3.17-security.md)
+  and the [governance crosswalk](../5-appendix/5.4-governance-crosswalk.md).
 
 ## How to read a section
 
@@ -88,29 +89,14 @@ one most likely to come up: "What could an injected instruction make your system
 
 ## Study guide
 
-The classic primer offered short, medium and long study plans. The same idea, by time available:
-
-| | 1 week | 1 month | 3 months |
-|---|---|---|---|
-| Foundations (0.1–0.3) | Read | Read, run the labs | Read, run the labs and exercises |
-| Method (Part 1) | Read | Read, practise twice | Practise on every solved design |
-| Trade-offs (Part 2) | 2.1, 2.2, 2.4 | All | All |
-| Components (Part 3) | 3.1, 3.4, 3.9, 3.15, 3.17 | All stable (`S`) sections | All, including frontier |
-| Solved designs (Part 4) | 4.2 | 4.1, 4.2, 4.3 | All, then 4.8 unaided |
-| Numbers (5.1) | Skim | Learn the ratios | Re-derive them |
-| Flashcards | Part 2 deck | Parts 1–3 | Everything, daily |
-
-## Using the flashcards
-
-Run `python3 scripts/primer.py anki` and double-click `build/ai-system-design-primer.apkg` to import
-it into Anki, with one sub-deck per part. Re-importing a newer build updates answers and keeps your
-review history. For plain text, `python3 scripts/primer.py flashcards` writes `build/flashcards.tsv`.
-Cards are tagged by section and maturity, so you can suspend frontier cards when a section is rewritten.
+The [study guide](../../README.md#study-guide) suggests what to read with a week, a month or three
+months. The [flashcards](../../README.md#anki-flashcards) build into an Anki deck with one sub-deck
+per part, tagged by maturity so you can suspend frontier cards when a section is rewritten.
 
 ## Flashcards
 
-Q: What are the five parts of the primer after Orientation?
-A: Method, Trade-offs, Components (in request order), Solved designs, Appendix.
+Q: Which parts of AI system design are stable, and which churn?
+A: Stable: the workflow patterns and agent loop, the retrieval pipeline, gateways, caching, evals, guardrails and the prompt-injection threat model. Churning: products, protocols and multi-agent designs.
 
 Q: What does a maturity tag of S/F mean?
 A: The concept is stable but its specifics (products, standards, numbers) are still moving; reviewed every 6 months.

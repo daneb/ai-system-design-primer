@@ -16,6 +16,33 @@ with search, each topic's deep dive and lab one click away, and flashcards you o
 </picture>
 <!-- animation: images/anim/readme.py (scripts/diagrams.py animate); static fallback: images/src/readme.mmd -->
 
+## Motivation
+
+Building on models is now a core engineering skill, and the field moves fast. Most of what's written
+about it is a product announcement, a framework tutorial or one team's experience. This primer
+collects what has converged across providers and researchers, names every trade-off, and dates and
+sources every number.
+
+It follows Donne Martin's [System Design Primer](https://github.com/donnemartin/system-design-primer):
+the same arc of method, trade-offs, components, solved designs and reference numbers, rebuilt for
+systems whose core component is probabilistic, priced per token, and open to prompt injection. Use it
+to learn how to design AI systems, and to prepare for the design conversation in an interview or a
+design review.
+
+What is different from the original, and from a blog post:
+
+- **Trade-offs first.** Every pattern says which trade-off it moves, and in which direction.
+- **Quality bar first.** A model is right only some of the time, so evals are part of the method,
+  not an afterthought.
+- **Two layers per topic.** A page you can read in ten minutes (a diagram, when to use it, when not
+  to, its disadvantages) and a deep dive with the provider survey, numbers, risk and controls, and
+  cloud mapping.
+- **Several providers on every topic.** Anthropic, OpenAI, Google, AWS and Microsoft, with the names
+  each uses. Product names stay out of the prose; they live in the deep dives and the cloud mapping.
+- **Maturity is labelled and dated.** Each page carries `last_verified` and `review_by`, and the
+  checker fails when a review is overdue. Frontier pages are reviewed every three months.
+- **Runnable labs,** with the prediction written down before the run.
+
 ## Start here
 
 | If you are… | Read |
@@ -25,96 +52,6 @@ with search, each topic's deep dive and lab one click away, and flashcards you o
 | Building a system now | The [component](#index-of-ai-system-design-topics) you need and its deep dive, the [numbers](docs/5-appendix/5.1-numbers.md) and the [cloud mapping](docs/5-appendix/5.2-cloud-mapping.md) |
 | Looking for a pattern (RAG, agents, guardrails…) | The [pattern catalogue](docs/5-appendix/5.7-pattern-catalogue.md): start from the problem, find the pattern and the section that teaches it |
 | Reviewing risk or security | [2.4 Capability vs security](docs/2-trade-offs/2.4-capability-vs-security.md), [3.2](docs/3-components/3.2-input-guardrails.md), [3.12](docs/3-components/3.12-output-guardrails.md), [3.17](docs/3-components/3.17-security.md) and the [governance crosswalk](docs/5-appendix/5.4-governance-crosswalk.md) |
-
-## Motivation
-
-Building on models is now a core engineering skill, and the field moves fast. Most of what's written
-about it is a product announcement, a framework tutorial or a single team's experience. This primer is
-an organised collection of what has converged across providers and researchers, with every trade-off
-named and every number dated and sourced.
-
-It is modelled on Donne Martin's [System Design Primer](https://github.com/donnemartin/system-design-primer):
-the same arc of method, trade-offs, components, solved designs and reference numbers, rebuilt for
-systems whose core component is probabilistic, priced per token, and open to prompt injection.
-
-**Learn how to design AI systems.** Each topic is a short page you can read in ten minutes, with a
-diagram, when to use it, when not to, and its disadvantages. A deep dive per topic holds the provider
-survey, numbers, risk controls and cloud mappings.
-
-**Prepare for the AI system design conversation,** in an interview or a design review. Work through the
-[method](docs/1-method/1-method.md), the [solved designs](#ai-system-design-questions-with-solutions)
-and the [practice questions](docs/4-solved-designs/4.8-unsolved-questions.md).
-
-## Anki flashcards
-
-Every page ends in question-and-answer flashcards. Build the deck with either command (standard
-library only):
-
-```sh
-python3 scripts/primer.py anki         # writes build/ai-system-design-primer.apkg: double-click to import
-python3 scripts/primer.py flashcards   # writes build/flashcards.tsv: plain text for Anki's File > Import
-```
-
-The package has one sub-deck per part. Re-importing a newer build updates answers in place and keeps
-your review history; a reworded question arrives as a new card. Cards are tagged by section and
-maturity, so you can study one part, or suspend `maturity::frontier` cards when they go stale.
-
-## Labs
-
-Most topics come with a small, runnable lab: a simulation or calculation, numpy or the standard
-library only, with the prediction written down before the run and an honest note when it was wrong.
-How to run them (`pip install -r labs/requirements.txt`) and how to add one: [labs/README.md](labs/README.md).
-
-<details>
-<summary>All 34 labs</summary>
-
-| Lab | Question |
-|---|---|
-| [0.1](labs/0.1-tokens-and-sampling/README.md) | What a token is, and what temperature does |
-| [0.2](labs/0.2-inside-a-model-call/README.md) | Prefill, decode, the KV cache and reasoning tokens |
-| [0.3](labs/0.3-tool-calling/README.md) | The tool-calling loop, its token bill, and what checks catch |
-| [2.1](labs/2.1-cost-quality-latency/README.md) | When does routing between models pay off? |
-| [2.2](labs/2.2-determinism-vs-autonomy/README.md) | What autonomy costs in reliability and predictability |
-| [2.3](labs/2.3-context-vs-retrieval/README.md) | When is the whole corpus in the prompt cheaper than retrieval? |
-| [2.4](labs/2.4-capability-vs-security/README.md) | Count to three, then size what a detector leaves behind |
-| [2.5](labs/2.5-single-vs-multi-agent/README.md) | One agent or several? |
-| [2.7](labs/2.7-throughput-vs-latency/README.md) | Batching, per-user speed, and why you can't run at 100% |
-| [3.2](labs/3.2-input-guardrails/README.md) | What a guardrail's error rates mean at volume |
-| [3.3](labs/3.3-context-engineering/README.md) | What each context strategy costs, and what it forgets |
-| [3.4](labs/3.4-retrieval-pipeline/README.md) | Keyword vs dense vs hybrid retrieval |
-| [3.5](labs/3.5-agentic-retrieval/README.md) | Single-shot retrieval, query fan-out, or an agent loop? |
-| [3.6](labs/3.6-vector-stores/README.md) | Approximate search and filtering |
-| [3.7](labs/3.7-model-layer/README.md) | Picking the cheapest model that "meets the bar", with a noisy eval |
-| [3.8](labs/3.8-serving-internals/README.md) | Cache arithmetic and when speculation pays |
-| [3.9](labs/3.9-workflows-and-agents/README.md) | An evaluator loop is only as good as its evaluator |
-| [3.10](labs/3.10-multi-agent-and-protocols/README.md) | What does connecting more tools cost, and does tool search pay? |
-| [3.11](labs/3.11-memory/README.md) | What should an agent remember, and how? |
-| [3.12](labs/3.12-output-guardrails/README.md) | How far does a quote check get you? |
-| [3.13](labs/3.13-caching/README.md) | When a prompt cache pays, and what a semantic cache gets wrong |
-| [3.14](labs/3.14-asynchronism/README.md) | Retries during an overload, and checkpoints for long runs |
-| [3.15](labs/3.15-evals/README.md) | How many eval cases do you need? |
-| [3.16](labs/3.16-observability/README.md) | Which agent traces should you keep? |
-| [3.17](labs/3.17-security/README.md) | Pin your tools, and see what pinning can't see |
-| [3.18](labs/3.18-model-adaptation/README.md) | What LoRA trains, and when a fine-tune pays for itself |
-| [3.20](labs/3.20-graph-and-structured-retrieval/README.md) | When does a graph beat plain retrieval? |
-| [4.1](labs/4.1-inference-api/README.md) | How many accelerators does a self-hosted inference API need? |
-| [4.2](labs/4.2-enterprise-rag/README.md) | Where the money goes in an enterprise RAG assistant |
-| [4.4](labs/4.4-document-review/README.md) | What 98% recall costs in lawyer time |
-| [4.5](labs/4.5-support-agent/README.md) | Consistency with policy in the prompt or in a policy engine |
-| [4.6](labs/4.6-coding-agent/README.md) | Review capacity caps merged work |
-| [4.9](labs/4.9-software-factory/README.md) | What replaces human review in a software factory, and what it misses |
-| [4.10](labs/4.10-text-to-sql/README.md) | Which checks catch wrong SQL? |
-
-</details>
-
-## Contributing
-
-> Learn from the community.
-
-Pull requests are welcome to fix errors, improve sections and add new ones. Read [STYLE.md](STYLE.md)
-for how sections are researched and written (learner-first, several providers per topic, every claim
-sourced) and [CONTRIBUTING.md](CONTRIBUTING.md) for the mechanics. Decisions about the primer itself
-are recorded in [adr/](adr/). Work still to do is in [ROADMAP.md](ROADMAP.md).
 
 ## Index of AI system design topics
 
@@ -198,17 +135,16 @@ are recorded in [adr/](adr/). Work still to do is in [ROADMAP.md](ROADMAP.md).
 
 > Suggested topics to review based on your timeline.
 
-| | Short (days) | Medium (weeks) | Long (months) |
+| | 1 week | 1 month | 3 months |
 |---|---|---|---|
-| Read [Orientation](docs/0-orientation/0-orientation.md), the foundations ([0.1](docs/0-orientation/0.1-tokens-context-and-sampling.md)–[0.3](docs/0-orientation/0.3-tool-calling.md)) and the [method](docs/1-method/1-method.md) | ✓ | ✓ | ✓ |
-| Read the trade-offs (Part 2) | Some | All | All |
-| Read the components (Part 3) | 3.1, 3.4, 3.9, 3.15, 3.17 | Most | All, plus deep dives |
-| Read [Numbers](docs/5-appendix/5.1-numbers.md) and the [Glossary](docs/5-appendix/5.6-glossary.md) | ✓ | ✓ | ✓ |
-| Work the solved designs (Part 4) | Some | Many | All |
-| Run the labs and their exercises | Some | Many | All |
-| Practise the [additional questions](docs/4-solved-designs/4.8-unsolved-questions.md) | Some | Many | Most |
-| Read [real-world architectures](docs/5-appendix/5.5-real-world-architectures.md) | Some | Many | All |
-| Map your platform with [cloud](docs/5-appendix/5.2-cloud-mapping.md) and [governance](docs/5-appendix/5.4-governance-crosswalk.md) crosswalks | — | Some | All |
+| [Foundations](docs/0-orientation/0.1-tokens-context-and-sampling.md) (0.1–0.3) | Read | Read, run the labs | Read, run the labs and exercises |
+| [Method](docs/1-method/1-method.md) (Part 1) | Read | Read, practise twice | Practise on every solved design |
+| [Trade-offs](#index-of-ai-system-design-topics) (Part 2) | 2.1, 2.2, 2.4 | All | All |
+| [Components](#index-of-ai-system-design-topics) (Part 3) | 3.1, 3.4, 3.9, 3.15, 3.17 | All stable (`S`) sections | All, plus deep dives |
+| [Solved designs](#ai-system-design-questions-with-solutions) (Part 4) | 4.2 | 4.1, 4.2, 4.3 | All, then [4.8](docs/4-solved-designs/4.8-unsolved-questions.md) unaided |
+| [Numbers](docs/5-appendix/5.1-numbers.md) (5.1) | Skim | Learn the ratios | Re-derive them |
+| [Real-world architectures](docs/5-appendix/5.5-real-world-architectures.md) (5.5) | — | Some | All |
+| [Flashcards](#anki-flashcards) | Part 2 deck | Parts 1–3 | Everything, daily |
 
 ## How to approach an AI system design question
 
@@ -264,17 +200,76 @@ More practice: [additional design questions](docs/4-solved-designs/4.8-unsolved-
 - [Pattern catalogue](docs/5-appendix/5.7-pattern-catalogue.md): RAG, agent, safety, cost and serving
   patterns, keyed by the problem each one solves.
 
-## How this primer differs from the original, and from a blog post
+## Labs
 
-- **Trade-offs first.** Every pattern says which trade-off it moves and in which direction.
-- **Quality bar first.** Evals are part of the method, not an afterthought.
-- **Maturity is labelled and dated.** Each page carries `last_verified` and `review_by`; the checker
-  fails when a review is overdue. Frontier pages are reviewed every three months.
-- **Several providers on every topic.** Anthropic, OpenAI, Google, AWS and Microsoft, with the names
-  each uses.
-- **Vendor-neutral prose.** Product names live in the deep dives and the cloud mapping.
-- **Risk and controls on every topic,** with the evidence an auditor would ask for.
-- **Runnable labs** with predictions recorded before the run.
+Most topics come with a small, runnable lab: a simulation or calculation, numpy or the standard
+library only, with the prediction written down before the run and an honest note when it was wrong.
+How to run them (`pip install -r labs/requirements.txt`) and how to add one: [labs/README.md](labs/README.md).
+
+<details>
+<summary>All 34 labs</summary>
+
+| Lab | Question |
+|---|---|
+| [0.1](labs/0.1-tokens-and-sampling/README.md) | What a token is, and what temperature does |
+| [0.2](labs/0.2-inside-a-model-call/README.md) | Prefill, decode, the KV cache and reasoning tokens |
+| [0.3](labs/0.3-tool-calling/README.md) | The tool-calling loop, its token bill, and what checks catch |
+| [2.1](labs/2.1-cost-quality-latency/README.md) | When does routing between models pay off? |
+| [2.2](labs/2.2-determinism-vs-autonomy/README.md) | What autonomy costs in reliability and predictability |
+| [2.3](labs/2.3-context-vs-retrieval/README.md) | When is the whole corpus in the prompt cheaper than retrieval? |
+| [2.4](labs/2.4-capability-vs-security/README.md) | Count to three, then size what a detector leaves behind |
+| [2.5](labs/2.5-single-vs-multi-agent/README.md) | One agent or several? |
+| [2.7](labs/2.7-throughput-vs-latency/README.md) | Batching, per-user speed, and why you can't run at 100% |
+| [3.2](labs/3.2-input-guardrails/README.md) | What a guardrail's error rates mean at volume |
+| [3.3](labs/3.3-context-engineering/README.md) | What each context strategy costs, and what it forgets |
+| [3.4](labs/3.4-retrieval-pipeline/README.md) | Keyword vs dense vs hybrid retrieval |
+| [3.5](labs/3.5-agentic-retrieval/README.md) | Single-shot retrieval, query fan-out, or an agent loop? |
+| [3.6](labs/3.6-vector-stores/README.md) | Approximate search and filtering |
+| [3.7](labs/3.7-model-layer/README.md) | Picking the cheapest model that "meets the bar", with a noisy eval |
+| [3.8](labs/3.8-serving-internals/README.md) | Cache arithmetic and when speculation pays |
+| [3.9](labs/3.9-workflows-and-agents/README.md) | An evaluator loop is only as good as its evaluator |
+| [3.10](labs/3.10-multi-agent-and-protocols/README.md) | What does connecting more tools cost, and does tool search pay? |
+| [3.11](labs/3.11-memory/README.md) | What should an agent remember, and how? |
+| [3.12](labs/3.12-output-guardrails/README.md) | How far does a quote check get you? |
+| [3.13](labs/3.13-caching/README.md) | When a prompt cache pays, and what a semantic cache gets wrong |
+| [3.14](labs/3.14-asynchronism/README.md) | Retries during an overload, and checkpoints for long runs |
+| [3.15](labs/3.15-evals/README.md) | How many eval cases do you need? |
+| [3.16](labs/3.16-observability/README.md) | Which agent traces should you keep? |
+| [3.17](labs/3.17-security/README.md) | Pin your tools, and see what pinning can't see |
+| [3.18](labs/3.18-model-adaptation/README.md) | What LoRA trains, and when a fine-tune pays for itself |
+| [3.20](labs/3.20-graph-and-structured-retrieval/README.md) | When does a graph beat plain retrieval? |
+| [4.1](labs/4.1-inference-api/README.md) | How many accelerators does a self-hosted inference API need? |
+| [4.2](labs/4.2-enterprise-rag/README.md) | Where the money goes in an enterprise RAG assistant |
+| [4.4](labs/4.4-document-review/README.md) | What 98% recall costs in lawyer time |
+| [4.5](labs/4.5-support-agent/README.md) | Consistency with policy in the prompt or in a policy engine |
+| [4.6](labs/4.6-coding-agent/README.md) | Review capacity caps merged work |
+| [4.9](labs/4.9-software-factory/README.md) | What replaces human review in a software factory, and what it misses |
+| [4.10](labs/4.10-text-to-sql/README.md) | Which checks catch wrong SQL? |
+
+</details>
+
+## Anki flashcards
+
+Every page ends in question-and-answer flashcards. Build the deck with either command (standard
+library only):
+
+```sh
+python3 scripts/primer.py anki         # writes build/ai-system-design-primer.apkg: double-click to import
+python3 scripts/primer.py flashcards   # writes build/flashcards.tsv: plain text for Anki's File > Import
+```
+
+The package has one sub-deck per part. Re-importing a newer build updates answers in place and keeps
+your review history; a reworded question arrives as a new card. Cards are tagged by section and
+maturity, so you can study one part, or suspend `maturity::frontier` cards when they go stale.
+
+## Contributing
+
+> Learn from the community.
+
+Pull requests are welcome to fix errors, improve sections and add new ones. Read [STYLE.md](STYLE.md)
+for how sections are researched and written (learner-first, several providers per topic, every claim
+sourced) and [CONTRIBUTING.md](CONTRIBUTING.md) for the mechanics. Decisions about the primer itself
+are recorded in [adr/](adr/). Work still to do is in [ROADMAP.md](ROADMAP.md).
 
 ## Progress
 
