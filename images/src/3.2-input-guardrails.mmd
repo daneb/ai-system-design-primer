@@ -2,7 +2,7 @@
 flowchart TB
   U[User input]:::untrusted --> C
   D[Retrieved documents,<br/>tool results, emails]:::untrusted --> C
-  C[Input guardrails<br/>rules → classifiers → model screen]:::control
+  C[Input guardrails<br/>rules → classifiers<br/>→ model screen]:::control
   C -->|pass| M[Model]:::model
-  C -->|mask| R[Redacted input]:::tool --> M
+  C -->|mask| R[Redacted input]:::data --> M
   C -->|block or flag| H[Safe response,<br/>review queue, log]:::tool

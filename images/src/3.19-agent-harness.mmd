@@ -10,6 +10,6 @@ flowchart TB
     CX[Context<br/>management]:::data ~~~ ST[(State and<br/>memory)]:::data ~~~ PS[Permissions,<br/>sandbox, hooks]:::control
   end
   O <-->|guides before it acts; sensors after| I
-  I ~~~ TR[(Trace of every step 3.16)]:::data
+  I -.->|records| TR[(Trace of every step 3.16)]:::data
   class GU control
   class SE tool

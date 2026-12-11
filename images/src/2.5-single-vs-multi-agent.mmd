@@ -6,9 +6,9 @@ flowchart LR
   end
   subgraph M[Multi-agent: orchestrator]
     direction TB
-    L[Lead agent]:::model --> W1[Sub-agent]:::model
-    L --> W2[Sub-agent]:::model
-    L --> W3[Sub-agent]:::model
+    L[Lead agent]:::model -->|brief| W1[Sub-agent]:::model
+    L -->|brief| W2[Sub-agent]:::model
+    L -->|brief| W3[Sub-agent]:::model
     W1 & W2 & W3 -->|summaries| L
   end
   S -.->|split only when tests show<br/>a limit you can't fix| M

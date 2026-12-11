@@ -2,7 +2,7 @@
 flowchart TB
   A1[App A]:::human & A2[App B]:::human & A3[Agent]:::model --> AU
   subgraph G[AI gateway]
-    AU[Authenticate caller]:::control --> Q[Token quotas and budgets]:::control --> P[Policy hooks<br/>guardrails, logging]:::control --> R[Router<br/>model choice, load balancing]:::control --> F[Retry, fallback,<br/>circuit breaker]:::control
+    AU[Authenticate caller]:::control --> Q[Token quotas and budgets]:::control --> P[Policy hooks<br/>guardrails, logging]:::control --> R[Router<br/>model choice,<br/>load balancing]:::control --> F[Retry, fallback,<br/>circuit breaker]:::control
   end
   F --> M1[Provider 1]:::model & M2[Provider 2]:::model & M3[Self-hosted model]:::model
   R -.->|tokens, cost, latency| O[(Telemetry per team)]:::data

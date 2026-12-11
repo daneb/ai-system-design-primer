@@ -1,6 +1,6 @@
-%% alt: Two trade-offs in serving: bigger batches give more tokens per second per accelerator but each user's tokens arrive more slowly; higher utilisation lowers cost per token but lengthens queues at the tail.
+%% alt: Two trade-offs in serving. Bigger batches gain more tokens per second per accelerator, at the cost of each user's tokens arriving more slowly. Higher utilisation gains a lower cost per token, at the cost of longer queues at the tail.
 flowchart LR
-  B[Bigger batches] --> T[More tokens per second<br/>per accelerator]
-  B --> L[Each user's tokens<br/>arrive more slowly]
-  U[Higher utilisation] --> C[Lower cost per token]
-  U --> Q[Longer queues<br/>at the tail]
+  B[Bigger batches] -->|gain| T[More tokens per second<br/>per accelerator]
+  B -->|cost| L[Each user's tokens<br/>arrive more slowly]
+  U[Higher utilisation] -->|gain| C[Lower cost per token]
+  U -->|cost| Q[Longer queues<br/>at the tail]

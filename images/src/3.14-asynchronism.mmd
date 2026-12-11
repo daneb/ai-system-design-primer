@@ -5,3 +5,4 @@ flowchart LR
   W -->|retry, backoff + jitter| M[Model API]:::model
   W --> S[(Checkpoints<br/>and results)]:::data
   S -.->|webhook or poll| C
+  Q -.->|full: back-pressure| C

@@ -2,7 +2,7 @@
 flowchart TB
   subgraph UN[Understand]
     direction LR
-    U[User question] --> GW[Gateway 3.1]:::control --> IN[Intent and domain;<br/>ask if ambiguous]:::model
+    U[User question]:::human --> GW[Gateway 3.1]:::control --> IN[Intent and domain;<br/>ask if ambiguous]:::model
   end
   subgraph CTX[Context]
     direction LR
@@ -10,11 +10,11 @@ flowchart TB
   end
   subgraph CR[Check and run]
     direction LR
-    GEN[Write candidate<br/>queries]:::model --> VAL[Validate: parses,<br/>read-only, names exist,<br/>cost limit]:::control --> RUN[Run read-only<br/>as the user]:::tool --> VOTE[Compare results,<br/>vote, retry once]:::control
+    GEN[Write candidate<br/>queries]:::model --> VAL[Validate: parses,<br/>read-only, names<br/>exist, cost limit]:::control --> RUN[Run read-only<br/>as the user]:::tool --> VOTE[Compare results,<br/>vote, retry once]:::control
   end
   subgraph AN[Answer]
     direction LR
-    ANS[Answer with the SQL,<br/>tables and definitions]:::model --> FB[Feedback and analyst<br/>corrections]:::human
+    ANS[Answer with the SQL,<br/>tables and definitions]:::model --> FB[Analyst corrections<br/>become examples<br/>and eval questions]:::human
   end
   UN --> CTX --> CR --> AN
-  CTX <-.-|corrections become examples and eval questions| AN
+  CTX <-.- AN

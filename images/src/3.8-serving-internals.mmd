@@ -1,7 +1,9 @@
-%% alt: Inside a serving engine: a scheduler batches requests continuously; prefill processes each whole prompt at once and fills the KV cache, which is stored in paged blocks; decode then produces one token per step, reading and extending the cache, and streams the tokens out.
+%% alt: Inside a serving engine: a scheduler admits requests and re-forms the batch at every step. Prefill processes each new prompt at once and writes its KV cache, stored in paged blocks. Decode then produces one token per step for every request in the batch. Each step reads the cache and appends one entry, and the loop runs until each answer is done, streaming tokens out.
 flowchart TB
   R[Requests]:::human --> S[Scheduler<br/>continuous batching]:::control
-  S --> P[Prefill<br/>whole prompt at once]:::model
-  P --> KV[(KV cache<br/>paged blocks)]:::data
-  KV <--> D[Decode<br/>one token per step]:::model
+  S -->|new requests| P[Prefill<br/>whole prompt at once]:::model
+  P -->|writes| KV[(KV cache<br/>paged blocks)]:::data
+  S -->|re-forms the batch<br/>every step| D
+  KV <-->|read, append| D[Decode<br/>one token per step]:::model
+  D -->|next step| D
   D --> O[Streamed tokens]:::human
