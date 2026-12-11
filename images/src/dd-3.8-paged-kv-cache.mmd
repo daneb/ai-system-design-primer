@@ -6,5 +6,5 @@ flowchart LR
   TB --> P
   TA --> OA[(A's blocks<br/>12, 5, 40 ...)]:::data
   TB --> OB[(B's blocks<br/>7, 21 ...)]:::data
-  F[(Free pool<br/>16 tokens per block)] -.-> OA
+  F[(Free pool<br/>16 tokens per block)] -.->|allocates| OA
   F -.-> OB

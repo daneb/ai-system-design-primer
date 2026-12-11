@@ -1,7 +1,7 @@
 %% alt: A router sends each question down one of three paths. Questions that need a passage go to passage search over the document index. Questions that follow a chain through something the question doesn't name go to graph traversal. The knowledge graph it walks was built in advance by a model that extracted entities and relationships from the documents. List, count and total questions go to a SQL query, checked and run read-only as the user against the tables. The answer cites the passages it used or shows the SQL.
 flowchart TB
-  Q[Question] --> R{Router:<br/>what kind of question?}:::control
-  R -->|find a passage| P[Passage search<br/>over the document index<br/>3.4]:::tool
+  Q[Question]:::human --> R{Router:<br/>what kind of question?}:::control
+  R -->|find a passage| P[Passage search 3.4<br/>over the document index]:::tool
   R -->|chain through<br/>an unnamed link| G[Graph traversal<br/>over a knowledge graph<br/>a model built in advance]:::tool
   R -->|list, count, total| S[SQL over the tables:<br/>write, check, run<br/>read-only as the user]:::model
   P --> A[Answer: cite the passages<br/>or show the SQL]:::model

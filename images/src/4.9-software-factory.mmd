@@ -1,4 +1,4 @@
-%% alt: Four stages. People write the spec and the holdout scenarios. In the build stage, a planner and a builder agent work in a sandbox per change, looping on visible checks: tests, types, linters and structural rules. In the validate stage, the candidate runs against the holdout scenarios on service twins, which the builder cannot read, and a separate judge model scores satisfaction; a failing candidate goes back to the builder. In the ship stage, a risk-tier gate sends high-risk changes to human review and auto-merges low-risk ones behind a canary and feature flag, and production monitoring rolls back on a breached service level. Every incident becomes a new scenario.
+%% alt: Four stages. People write the spec and the holdout scenarios. In the build stage, a planner and a builder agent work in a sandbox per change, looping on visible checks: tests, types and linters. In the validate stage, the candidate runs against the holdout scenarios on service twins, which the builder cannot read, and a separate judge model scores satisfaction; a failing candidate goes back to the builder. A risk-tier gate then sends high-risk changes to human review and low-risk ones straight to merge, the dark lane, behind a canary and feature flag; production monitoring rolls back on a breached service level. Every incident becomes a new scenario.
 flowchart TB
   subgraph PE[People]
     direction LR
@@ -10,13 +10,17 @@ flowchart TB
   end
   subgraph VA[Validate]
     direction LR
-    H[Scenario runner<br/>on service twins]:::control --> J[Separate judge<br/>satisfaction score]:::model --> G{Risk tier}:::control
+    H[Scenario runner<br/>on service twins]:::control --> J[Separate judge<br/>satisfaction score]:::model
   end
   subgraph SH[Ship]
     direction LR
-    HR[Human review,<br/>high risk only 4.6]:::human --> AM[Merge, canary,<br/>feature flag]:::tool --> P[Monitoring,<br/>auto-rollback]:::control
+    G{Risk tier}:::control
+    G -->|high| HR[Human review 4.6]:::human --> AM[Merge, canary,<br/>feature flag]:::tool
+    G -->|low: dark lane| AM
+    AM --> MO[Monitoring,<br/>auto-rollback]:::control
   end
   PE --> BU
-  BU <-->|candidate; retry if it fails| VA
+  PE -.->|scenarios, never<br/>shown to the builder| VA
+  BU <-->|candidate; retry<br/>if it fails| VA
   VA -->|passes| SH
   PE <-.-|incidents become scenarios| SH

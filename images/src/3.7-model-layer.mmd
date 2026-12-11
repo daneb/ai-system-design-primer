@@ -1,6 +1,6 @@
 %% alt: Choosing a model. Define the task and quality bar, then evaluate candidate models. Pick the best that meets the bar, then the cheapest that still does. Pin a version and call it with structured output, tools and streaming. A retirement notice sends you back to evaluation.
 flowchart TB
   T[Task and quality bar]:::human --> E[Eval on candidate models]:::control
-  E --> S[Pick: best that meets the bar,<br/>then cheapest that still does]:::control
+  E --> S[Pick: best that<br/>meets the bar, then<br/>cheapest that still does]:::control
   S --> P[Pin a version]:::tool --> C[Call: structured output,<br/>tools, streaming]:::model
   P -.->|retirement notice| E

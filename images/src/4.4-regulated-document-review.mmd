@@ -1,7 +1,7 @@
 %% alt: An uploaded contract, which is untrusted input, is ingested with its layout and page references kept and hidden text flagged. Review calls send the contract and the relevant playbook section to the model to quote and classify each position. Code checks confirm quotes exist verbatim, redlines come from the approved library and the schema is valid, sending failures back for another review call. A second pass checks high-risk findings, then the lawyer reviews findings beside the contract. Decisions, overrides and versions go to an audit trail that updates the eval set and the playbook, which is versioned and feeds the review calls and the checks.
 flowchart TB
   U[Uploaded contract]:::untrusted --> I[Ingest<br/>keep layout and page refs,<br/>flag hidden text]:::tool
-  I --> R[Review calls<br/>contract + playbook section,<br/>quote and classify]:::model
+  I --> R[Review calls<br/>contract + playbook<br/>section; quote<br/>and classify]:::model
   P[(Playbook and approved<br/>fallbacks, versioned)]:::data --> R
   R --> V[Code checks<br/>quotes verbatim, redlines<br/>from library, schema]:::control
   V -->|fail| R

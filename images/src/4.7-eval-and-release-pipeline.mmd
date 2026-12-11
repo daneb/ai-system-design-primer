@@ -6,6 +6,7 @@ flowchart TB
   G -->|fail| RP[Report<br/>failing cases, diffs]:::tool
   G -->|pass| CA[Canary 1–5%<br/>online scoring]:::model
   CA -->|healthy| PR[Production]:::model
+  CA -->|unhealthy| RB[Automatic rollback]:::tool --> RP
   PR --> SM[Sample 1% → judges<br/>+ human review]:::human
   SM --> DS[(Versioned eval sets<br/>failures become cases)]:::data
   DS -.-> CI

@@ -3,5 +3,6 @@ flowchart TB
   C[Conversation and<br/>tool results]:::untrusted -->|extract| X[Candidate memories]:::model
   X --> G{Source checked,<br/>sensitive filtered:<br/>write?}:::control
   G -->|new| S[(Memory store<br/>scoped per user)]:::data
+  G -->|fails check| DR[Discard]:::tool
   G -->|contradicts old| U[Update or delete old]:::tool --> S
   S -->|relevant memories,<br/>start of each turn| W[Working context]:::data --> M[Model]:::model

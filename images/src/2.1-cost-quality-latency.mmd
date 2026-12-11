@@ -1,3 +1,6 @@
-%% alt: A triangle linking quality, cost and latency: improving one usually costs one of the others.
-flowchart LR
-  Q[Quality] --- C[Cost] --- L[Latency] --- Q
+%% alt: A triangle linking quality, cost and latency. Each side names a lever that trades that pair: a bigger model buys quality with cost, more reasoning buys quality with latency, and batch processing buys a lower cost with a longer wait.
+flowchart TB
+  Q[Quality]
+  Q ---|bigger model:<br/>better, dearer| C[Cost]
+  Q ---|more reasoning:<br/>better, slower| L[Latency]
+  C ---|batch API:<br/>half price, hours late| L

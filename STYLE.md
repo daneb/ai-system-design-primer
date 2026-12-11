@@ -106,6 +106,15 @@ Diagrams are Mermaid sources rendered to SVG, so they look the same on GitHub, i
 - **Width:** GitHub shows a page at about 830 px, and a wider diagram is scaled down until its text is unreadable. Keep a diagram at most 1,131 px wide, which keeps 15 px text at 11 px or more. `render` writes each SVG at its natural size, and `check` fails a diagram that is too wide.
 - **Flow:** top to bottom (`flowchart TB`) by default; left to right only for a short chain of four or five boxes. Mermaid ignores a subgraph's `direction` when its nodes link outside it, so link subgraph to subgraph instead. Use invisible links (`~~~`) to sit two panels side by side.
 - **Labels:** short nouns. Put the section number on a component that has its own page, for example `Gateway 3.1`.
+  Keep each line of a label under about 24 characters and break lines yourself with `<br/>`: Mermaid
+  wraps anything wider than about 200 px wherever it likes ("prefix- / aware").
+- **Label an arrow** when the boxes don't already say what moves along it: `writes`, `records`,
+  `brief`, `gain` and `cost`. An unlabelled arrow means only "comes next".
+- **Draw every exit.** A decision diamond shows all its outcomes, a loop shows how it ends, and an
+  answer reaches the person who asked. A diamond with one way out is a step: draw it as a box.
+- **Same thing, same look.** A concept keeps its class and shape in every diagram, primer and deep dive
+  alike: user input that could carry an attack is `untrusted`, an embedding or redacted text is `data`,
+  sensitive data is a cylinder, and the person who asks and the answer they get are `human`.
 - **Colour means something.** Tag nodes in architecture and pipeline diagrams with a class; concept diagrams, such as a trade-off or a spectrum, stay plain white. Add no other colours.
 
 | Class | Use for | Look |
@@ -117,7 +126,11 @@ Diagrams are Mermaid sources rendered to SVG, so they look the same on GitHub, i
 | `untrusted` | input you do not control | red, dashed |
 | `control` | a guardrail, gateway or policy check | violet |
 
-- **Render:** `python3 scripts/diagrams.py render` (needs Node; uses `@mermaid-js/mermaid-cli` and `images/mermaid-config.json`). Commit the `.mmd`, the `.svg` and `images/.hashes.json` together.
+- **Render:** `python3 scripts/diagrams.py render [stem ...]` (needs Node; uses `@mermaid-js/mermaid-cli`
+  11.17.1, pinned in the script, and `images/mermaid-config.json`). Install the
+  [Inter](https://github.com/rsms/inter) font first: Mermaid sizes every box from the font it measures, and
+  without Inter the boxes come out narrower than the rest. Render only the diagrams you changed, and
+  commit the `.mmd`, the `.svg` and `images/.hashes.json` together.
 - **Check:** `python3 scripts/diagrams.py check` fails on inline Mermaid, missing alt text, a missing source or SVG, an SVG older than its source, or an SVG wider than 1,131 px. CI runs it.
 
 ### Animated diagrams

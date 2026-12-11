@@ -3,7 +3,8 @@ flowchart TB
   B[Base model]:::model --> SFT[Supervised fine-tuning<br/>examples of good output]:::tool
   SFT --> PREF[Preference tuning<br/>better vs worse pairs]:::tool
   B --> RFT[Reinforcement fine-tuning<br/>a grader scores attempts]:::tool
-  T[Large teacher model]:::model --> DIST[Distillation<br/>teacher trains a small student]:::tool
+  T[Large teacher model]:::model --> DIST[Distillation<br/>teacher trains<br/>a small student]:::tool
   PREF & RFT & DIST --> E{Beats the eval<br/>baseline?}:::control
   SFT --> E
-  E --> H[Host, version,<br/>re-validate]:::tool
+  E -->|yes| H[Host, version,<br/>re-validate]:::tool
+  E -->|no| K[Keep prompting<br/>and retrieval 2.6]

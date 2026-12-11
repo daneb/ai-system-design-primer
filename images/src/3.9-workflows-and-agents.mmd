@@ -1,13 +1,13 @@
-%% alt: Two panels, one above the other. Workflows, where code decides the path: prompt chaining, routing, parallelisation, orchestrator-workers and evaluator-optimizer. Agent, where the model decides the path: goal, the model chooses a tool, the tool result gives ground truth, then a check for done or budget spent loops back.
+%% alt: Two panels, one above the other. A workflow, where code decides the path: an input goes through a model step, a check in code and a second model step to the output, the same way every time; prompt chaining, routing, parallelisation, orchestrator-workers and evaluator-optimizer are all fixed paths like this. An agent, where the model decides the path: from a goal, the model chooses a tool, the tool result gives ground truth, and a check for done or budget spent either loops back or ends with an answer.
 flowchart TB
-  subgraph W[Workflows: code decides the path]
+  subgraph W[Workflow: code decides the path]
     direction LR
-    C[Chain] ~~~ R[Route] ~~~ P[Parallel] ~~~ O[Orchestrator-<br/>workers] ~~~ E[Evaluator-<br/>optimizer]
+    WI[Input]:::human --> W1[Model step]:::model --> WC[Check in code]:::tool --> W2[Model step]:::model --> WO[Output]:::human
   end
   subgraph A[Agent: the model decides the path]
     direction LR
     G[Goal]:::human --> L[Model chooses<br/>a tool]:::model --> T[Tool result<br/>= ground truth]:::tool --> D{Done or<br/>budget spent?}:::control
     D -->|no| L
+    D -->|yes| AN[Answer]:::human
   end
   W ~~~ A
-  class C,R,P,O,E model

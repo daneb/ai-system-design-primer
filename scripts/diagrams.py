@@ -21,12 +21,13 @@ into images/anim/<stem>.svg. A page shows one in a <picture> whose reduced-motio
 Mermaid diagram, so readers who turn motion off, and print and PDF, get the still version. Generators are
 deterministic, so `check` rebuilds each one in memory and fails if the committed SVG differs.
 """
-import hashlib, json, pathlib, re, shutil, subprocess, sys
+import hashlib, json, os, pathlib, re, shutil, subprocess, sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 IMAGES, SRC = ROOT / "images", ROOT / "images" / "src"
 ANIM = IMAGES / "anim"
 CONFIG, HASHES = IMAGES / "mermaid-config.json", IMAGES / ".hashes.json"
+MERMAID_CLI = "@mermaid-js/mermaid-cli@11.17.1"   # the version every committed SVG was rendered with
 CLASSDEFS = """
 classDef model fill:#EEF2FF,stroke:#4F46E5,color:#1E1B4B
 classDef tool fill:#ECFDF5,stroke:#059669,color:#064E3B
@@ -113,8 +114,9 @@ def fix_size(path):
 
 
 def render(only=None):
-    mmdc = shutil.which("mmdc")
-    cmd = [mmdc] if mmdc else ["npx", "-y", "@mermaid-js/mermaid-cli"]
+    # Pinned: Mermaid 12 changed the default look, so an unpinned renderer silently restyles every diagram.
+    # MMDC may point at a local mmdc of the same version (STYLE.md, "Diagrams").
+    cmd = [os.environ["MMDC"]] if os.environ.get("MMDC") else ["npx", "-y", MERMAID_CLI]
     hashes = json.loads(HASHES.read_text()) if HASHES.exists() else {}
     tmp = IMAGES / ".tmp.mmd"
     for src in sorted(SRC.glob("*.mmd")):
