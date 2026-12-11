@@ -15,6 +15,7 @@ query runs for real against an in-memory sales database: 400 customers and 6,000
 stored as negative amounts. There are 300 questions from four templates, such as "How many active
 customers are in North?" and "Which region had the most revenue in March?" Each template has a correct
 query and three wrong ones, and each sample the model writes is one of them:
+
 - **Error:** an invented column or table, so the query fails.
 - **Slip:** a random mistake that runs, such as a missing filter, an off-by-one date or the wrong sort
   order.

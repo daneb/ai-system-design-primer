@@ -41,12 +41,14 @@ More in the [glossary](../5-appendix/5.6-glossary.md).
 Ask until you can write these down:
 
 **Use cases and users**
+
 - Who uses it, and for what decisions? Who is harmed if an answer is wrong?
 - What is in scope, and what is explicitly out?
 - What does the system read (documents, databases, the web) and what can it change (send, write,
   execute)?
 
 **Constraints**
+
 - Volume: users, requests per user per day, peak factor.
 - Latency: time to first visible output, and end-to-end.
 - Spend: a monthly ceiling, or a cost per request.
@@ -54,6 +56,7 @@ Ask until you can write these down:
 - Regulation: is this a regulated decision, and does a human need to sign off?
 
 **Quality bar**
+
 - What does a good answer look like? Write two or three examples, and one that must be refused.
 - How will it be measured before launch: a labelled test set, a rubric scored by a model judge
   calibrated against humans, task success rate?
@@ -108,10 +111,11 @@ What the estimate teaches before any boxes are drawn:
 - **Retrieval-heavy systems are input-bound.** Halving retrieved context (8 → 4 chunks) saves
   100,000 × 2,000 = 200 M input tokens a day, $600/day at the illustrative price. A reranker that lets
   you send fewer, better chunks pays for itself.
-- **The stable prefix is cacheable.** If the 1,500-token system prompt is served from a provider prompt
-  cache at about 0.1× the input price (Anthropic's read rate,
-  [Anthropic](https://docs.claude.com/en/docs/build-with-claude/prompt-caching); cache writes cost
-  extra and are ignored here; see [3.13](../3-components/3.13-caching.md)), it saves roughly 150 M × $3 ÷ 1 M × 0.9 ≈ $400/day.
+- **The stable prefix is cacheable.** A provider's prompt cache serves it at about 0.1× the input
+  price ([Anthropic's read rate](https://docs.claude.com/en/docs/build-with-claude/prompt-caching)).
+  For the 1,500-token system prompt that saves about 150 M × $3 ÷ 1 M × 0.9 ≈ $400/day. Cache writes
+  cost extra and are ignored here ([3.13](../3-components/3.13-caching.md)).
+
 - **Climbing the ladder is expensive.** Turning this into an agent at ~4× tokens moves the bill from
   ~$2,700 to ~$11,000 a day. That needs a quality gain to justify it.
 
@@ -140,11 +144,16 @@ Walk the request path and design each component that matters for this problem, u
 sections. For each, state the choice, the alternative, and the trade-off axis it moves
 ([Part 2](../2-trade-offs/)). Typical depth questions:
 
-- Retrieval: how documents are chunked, indexed (keyword, vector or both) and reranked; how citations
-  reach the answer; how access control is enforced at query time.
-- Model: which tier for which step; structured outputs; streaming; fallbacks.
-- Tools: what each tool can do, with what permissions, and what needs human approval.
-- Evals: the offline test set, the online signal, and the release gate.
+- **Retrieval** ([3.4](../3-components/3.4-retrieval-pipeline.md)): how documents are chunked,
+  indexed (keyword, vector or both) and reranked; how citations reach the answer; how access control
+  is enforced at query time.
+- **Model** ([3.7](../3-components/3.7-model-layer.md)): which tier for which step; structured
+  outputs; streaming; fallbacks.
+- **Tools** ([0.3](../0-orientation/0.3-tool-calling.md)): what each tool can do, with what
+  permissions, and what needs human approval.
+- **Evals** ([3.15](../3-components/3.15-evals.md)): the offline test set, the online signal, and the
+  release gate.
+
 
 ## Step 5: Harden
 
