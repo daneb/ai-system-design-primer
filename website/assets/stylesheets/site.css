@@ -732,6 +732,94 @@
   margin-left: 0;
 }
 
+/* ---- Reading progress (progress.js) ---------------------------------------------------------- */
+
+.asdp-tick {
+  margin-left: 0.3rem;
+  font-weight: 700;
+  color: var(--asdp-green);
+}
+.asdp-progress {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.8rem;
+  margin: 2rem 0 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--asdp-rule);
+}
+.asdp-progress[hidden],
+.md-typeset .asdp-progress__button[hidden],
+.md-typeset .asdp-summary__go[hidden] {
+  display: none;
+}
+.md-typeset .asdp-progress__button {
+  font-size: 0.66rem;
+  padding: 0.3rem 0.9rem;
+  border-radius: 999px;
+  border-width: 1px;
+}
+.md-typeset .asdp-progress__button[aria-pressed="true"] {
+  color: var(--asdp-green-ink);
+  background: var(--asdp-green-soft);
+  border-color: var(--asdp-green);
+}
+.md-typeset .asdp-progress__button:disabled {
+  opacity: 0.45;
+  pointer-events: none;
+}
+.asdp-progress__note {
+  font-size: 0.66rem;
+  color: var(--asdp-muted);
+}
+.asdp-summary {
+  margin: 0 0 2rem;
+  padding: 1rem 1.2rem;
+  border: 1px solid var(--asdp-rule);
+  border-radius: 0.55rem;
+  background: var(--asdp-card-bg);
+}
+.md-typeset .asdp-summary__head {
+  margin-bottom: 0.4rem;
+  font-weight: 700;
+}
+.asdp-summary__bar {
+  display: block;
+  width: 100%;
+  height: 0.45rem;
+  margin-bottom: 0.6rem;
+  border: 0;
+  border-radius: 999px;
+  overflow: hidden;
+  appearance: none;
+  background: var(--asdp-rule);
+}
+.asdp-summary__bar::-webkit-progress-bar { background: var(--asdp-rule); }
+.asdp-summary__bar::-webkit-progress-value { background: var(--asdp-green); }
+.asdp-summary__bar::-moz-progress-bar { background: var(--asdp-green); }
+.md-typeset .asdp-summary__detail {
+  margin-bottom: 0.7rem;
+  font-size: 0.68rem;
+  color: var(--asdp-muted);
+}
+.md-typeset .asdp-summary__detail:empty {
+  display: none;
+}
+.md-typeset .asdp-summary__go {
+  margin-bottom: 0.7rem;
+  font-size: 0.7rem;
+  padding: 0.5em 1.2em;
+  border-radius: 0.45rem;
+}
+.asdp-summary__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.asdp-summary__actions + .asdp-summary__detail {
+  margin: 0.6rem 0 0;
+}
+
 /* ---- Small screens --------------------------------------------------------------------------- */
 
 @media screen and (max-width: 44.984375em) {

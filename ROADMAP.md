@@ -134,6 +134,9 @@ plain, inconsistent in layout and rendered differently by every viewer.
   title, and renders flashcards as cards to open. *Watch:* Material for MkDocs reaches end of life
   on 5 May 2027; the pinned build keeps working, and its successor Zensical reads `mkdocs.yml` but
   does not yet run hooks. Revisit when Zensical's module API ships.
+- [x] **Reading progress on the site.** *Done 2026-12-24:* mark a section or deep dive complete, ticks in
+  the navigation, a summary with "Continue" on the home page, and export, import and reset. Kept in
+  the reader's browser (`localStorage`); no accounts, no analytics.
 - [ ] **Interactive labs** (notebooks) alongside the scripts.
 - [ ] **Printable PDF** of the primer pages.
 - [ ] **Translations,** once the structure is stable.

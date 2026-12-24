@@ -8,7 +8,8 @@ Learn how to design systems built on large language models: the trade-offs, the 
 patterns that have converged across the industry, along with the ones that are still moving.
 
 **Read it as a website:** [daneb.github.io/ai-system-design-primer](https://daneb.github.io/ai-system-design-primer/),
-with search, each topic's deep dive and lab one click away, and flashcards you open one at a time.
+with search, each topic's deep dive and lab one click away, flashcards you open one at a time,
+and your reading progress kept in your browser.
 
 <picture>
   <source media="(prefers-reduced-motion: reduce)" srcset="images/readme.svg">
