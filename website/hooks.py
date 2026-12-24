@@ -13,11 +13,13 @@ The repository root is the site root, so every relative link written for GitHub 
 - sets a tall opening diagram beside the opening text on wide screens;
 - turns README into a landing page (hero, "Start here" cards, part cards) without the GitHub-only lines;
 - adds hover definitions for every glossary acronym;
+- gives assets/javascripts/progress.js each page's section id, and the home page the section list;
 - lets Markdown render inside README's <details> block;
 - points links to repository files that are not pages (lab scripts, templates, LICENSE) at GitHub.
 
 Nothing here edits a source file.
 """
+import json
 import logging
 import posixpath
 import re
@@ -427,3 +429,34 @@ def on_page_markdown(markdown, page, config, files):
     if uri != rel(primer.GLOSSARY):
         markdown += "\n\n" + SITE["abbr"]
     return markdown
+
+
+# --- reading progress (assets/javascripts/progress.js) --------------------------------------------
+
+def html_uri(uri):
+    """The built address of a page, from the site root (the home page)."""
+    return uri[:-3] + ".html"
+
+
+def progress_sections():
+    """Every section in reading order, for the progress summary on the home page."""
+    out = []
+    for s in primer.load_sections():
+        meta = s["meta"]
+        dive = SITE["views"].get(meta["id"], {}).get("Deep dive")
+        out.append({"id": meta["id"], "title": nav_label(meta["id"], meta.get("title", "")),
+                    "href": html_uri(rel(s["path"])), "dive": html_uri(dive) if dive else None,
+                    "verified": str(meta.get("last_verified", ""))})
+    return out
+
+
+def on_page_content(html, page, config, files):
+    uri = page.file.src_uri
+    if uri == "README.md":
+        data = json.dumps(progress_sections(), ensure_ascii=False).replace("<", "\\u003c")
+        return f'{html}\n<script type="application/json" id="asdp-sections">{data}</script>'
+    if uri.startswith("docs/") and page.meta.get("id"):
+        key = ("dd:" if uri.startswith("docs/deep-dives/") else "") + str(page.meta["id"])
+        return (f'{html}\n<div class="asdp-progress" data-id="{key}"'
+                f' data-verified="{page.meta.get("last_verified", "")}" hidden></div>')
+    return html

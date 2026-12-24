@@ -48,6 +48,11 @@ Example, When to use, When to avoid, Disadvantages, Go deeper), so keep those na
 acronyms get hover definitions everywhere. `mkdocs serve` doesn't reload `website/hooks.py`;
 restart it after changing that file.
 
+Reading progress ([progress.js](website/assets/javascripts/progress.js)) is stored in the reader's
+browser under section ids, so renaming a page keeps it but renumbering a section moves it to the
+wrong page. Changing `last_verified` tells readers who finished the page earlier that it was
+re-verified.
+
 ## Rules for content
 
 - **Primary sources first.** Cite the paper, spec, or vendor engineering post, not a summary of it.
