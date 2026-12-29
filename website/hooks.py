@@ -14,6 +14,7 @@ The repository root is the site root, so every relative link written for GitHub 
 - turns README into a landing page (hero, "Start here" cards, part cards) without the GitHub-only lines;
 - adds hover definitions for every glossary acronym;
 - gives assets/javascripts/progress.js each page's section id, and the home page the section list;
+- shows each lab's script and small data files on its page, with the steps to run it;
 - lets Markdown render inside README's <details> block;
 - points links to repository files that are not pages (lab scripts, templates, LICENSE) at GitHub.
 
@@ -49,7 +50,7 @@ MATURITY = {
 MEDIA = ("*.svg", "*.png", "*.jpg", "*.gif", "*.webp")
 
 # Filled in on_files and read in on_page_markdown.
-SITE = {"paths": set(), "views": {}, "blob": ""}
+SITE = {"paths": set(), "views": {}, "blob": "", "repo": ""}
 
 
 def rel(path):
@@ -124,6 +125,7 @@ def on_files(files, config):
         files.append(File(path, str(ROOT), config["site_dir"], config["use_directory_urls"]))
     config["nav"] = build_nav()
     SITE["paths"] = {f.src_uri for f in files}
+    SITE["repo"] = config["repo_url"].rstrip("/")
     SITE["blob"] = config["repo_url"].rstrip("/") + "/{kind}/" + config["edit_uri"].split("/")[1] + "/"
     views = {}
     for s in primer.load_sections():
@@ -348,6 +350,58 @@ def lead_figure(markdown, page_uri):
     return pre[:h1.end()] + "\n\n" + lead + "".join(parts[1:])
 
 
+# --- labs: the code on the page ---------------------------------------------------------------------
+
+LAB_LANGUAGES = {".py": "python", ".json": "json", ".txt": "text"}
+LAB_SHOWN_BYTES = 12_000          # a longer data file is linked, not shown
+
+
+def lab_file(path):
+    """One lab file as a closed panel, or as a link when it's too long to read on a page."""
+    url, text = github_url(rel(path), ""), path.read_text(encoding="utf-8").rstrip()
+    if path.suffix != ".py" and len(text) > LAB_SHOWN_BYTES:
+        return f"[`{path.name}`]({url}) is {len(text) // 1000:,} KB of input data; read it on GitHub."
+    lines = len(text.splitlines())
+    fence = "`````"
+    # Left out of search: a query should find the explanation, not a variable name.
+    return (f'<details class="asdp-code" data-search-exclude markdown="1">\n'
+            f'<summary markdown="span">`{path.name}` <span class="asdp-code__lines">{lines} lines</span></summary>\n\n'
+            f"{fence}{LAB_LANGUAGES[path.suffix]}\n{text}\n{fence}\n\n[View on GitHub]({url})\n\n</details>")
+
+
+def lab_code(markdown, uri):
+    """Add a "Run it yourself" section (steps, script, data files) before a lab's exercises, read from
+    the lab's folder at build time so the page can't drift from the script."""
+    folder = (ROOT / uri).parent
+    scripts = sorted(folder.glob("*.py"))
+    if not scripts:
+        return markdown
+    data = [p for p in sorted(folder.iterdir()) if p.suffix in LAB_LANGUAGES and p.suffix != ".py"]
+    source = "\n".join(p.read_text(encoding="utf-8") for p in scripts)
+    numpy = re.search(r"^\s*(?:import|from) numpy", source, re.M)
+    steps = [f"git clone {SITE['repo']}.git", f"cd {SITE['repo'].rsplit('/', 1)[1]}"]
+    if numpy:
+        steps += ["python3 -m venv .venv", ".venv/bin/pip install -r labs/requirements.txt"]
+    steps += [f"{'.venv/bin/python' if numpy else 'python3'} {rel(p)}" for p in scripts]
+    guide = posixpath.relpath("labs/README.md", posixpath.dirname(uri))
+    needs = ("This lab needs numpy, so the steps install the pinned versions first (Python 3.12 or newer)." if numpy
+             else "This lab needs only Python's standard library, so there is nothing to install.")
+    section = (f"## Run it yourself\n\n{needs} No API key and no model calls.\n\n"
+               "```sh\n" + "\n".join(steps) + "\n```\n\n"
+               f"Then change an assumption in the script and run it again. "
+               f"[How the labs work]({guide}) covers Windows and the rules every lab follows.\n\n"
+               + "\n\n".join(lab_file(p) for p in scripts + data) + "\n\n")
+    parts = split_h2(markdown)
+    at = next((i for i, p in enumerate(parts) if p.startswith("## Exercises")), len(parts))
+    parts[at - 1] = parts[at - 1].rstrip() + "\n\n"
+    parts.insert(at, section)
+    # The command near the top of the page assumes you have the script: point to it.
+    parts[0] = re.sub(r"(?sm)(^```sh\n.*?^```[ \t]*$)",
+                      lambda m: m.group(1) + "\n\n[See the code and how to run it](#run-it-yourself)",
+                      parts[0], count=1)
+    return "".join(parts)
+
+
 # --- home page ----------------------------------------------------------------------------------
 
 def landing(markdown):
@@ -420,6 +474,8 @@ def on_page_markdown(markdown, page, config, files):
     if "status" in page.meta:
         page.meta["primer_status"] = page.meta.pop("status")
     markdown = lead_figure(markdown, uri)
+    if uri.startswith("labs/") and uri.count("/") == 2:
+        markdown = lab_code(markdown, uri)
     if uri.startswith("docs/") and not uri.startswith("docs/deep-dives/"):
         markdown = style_sections(markdown)
     if head:

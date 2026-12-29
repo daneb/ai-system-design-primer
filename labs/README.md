@@ -6,11 +6,28 @@ in the [main README](../README.md#labs).
 
 ## Run them
 
+Get the repository first. A lab isn't a single file: some read data beside the script, and the ones
+that draw a chart share `labs/chart.py`.
+
 ```sh
-python3 labs/4.6-coding-agent/review_capacity.py        # one lab (run it from anywhere)
+git clone https://github.com/daneb/ai-system-design-primer.git
+cd ai-system-design-primer
+python3 labs/4.6-coding-agent/review_capacity.py        # one lab, standard library only
+```
+
+The labs that use numpy, and every chart, need the pinned packages and Python 3.12 or newer:
+
+```sh
 python3 -m venv .venv && .venv/bin/pip install -r labs/requirements.txt
 .venv/bin/python scripts/primer.py labs                  # every lab, as CI runs them
 ```
+
+On Windows, use `py` for `python3`, and `.venv\Scripts\python` and `.venv\Scripts\pip` for the `.venv/bin`
+paths.
+
+On the [website](https://daneb.github.io/ai-system-design-primer/labs/index.html), each lab page shows its script,
+data files and these steps. The site build adds them from this folder (`website/hooks.py`), so don't
+paste code into a lab's README.
 
 Twenty labs need only the standard library. Fifteen need numpy. matplotlib only draws the
 `result.svg` charts; without it a lab still prints its tables and says the chart was skipped.

@@ -137,7 +137,10 @@ plain, inconsistent in layout and rendered differently by every viewer.
 - [x] **Reading progress on the site.** *Done 2026-12-24:* mark a section or deep dive complete, ticks in
   the navigation, a summary with "Continue" on the home page, and export, import and reset. Kept in
   the reader's browser (`localStorage`); no accounts, no analytics.
-- [ ] **Interactive labs** (notebooks) alongside the scripts.
+- [x] **Lab code on the site.** *Done 2026-12-29:* every lab page shows its script, small data files and
+  the steps to run it, read from the lab's folder at build time by `website/hooks.py`.
+- [ ] **Interactive labs:** run a lab in the browser. Try one standard-library lab first; notebooks would
+  duplicate the scripts now shown on each page.
 - [ ] **Printable PDF** of the primer pages.
 - [ ] **Translations,** once the structure is stable.
 - [ ] **Author review of 3.19 Agent harness and 4.9 Design a software factory** (added 2026-12-05 as drafts). *Check:* status moves to review.
