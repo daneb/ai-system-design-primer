@@ -102,7 +102,7 @@ plain, inconsistent in layout and rendered differently by every viewer.
 
 ### P1: next quarter
 
-- [ ] **First quarterly frontier review, due 2027-02-01:** 3.5, 3.10, 3.11, 4.5, 4.6, 5.2, 5.4, 5.5; by 2027-03-05, 3.19 and 4.9; and by 2027-03-06, 3.20 and 4.10.
+- [ ] **First quarterly frontier review, due 2027-02-01:** 3.5, 3.10, 3.11, 4.5, 4.6, 5.2, 5.4, 5.5; by 2027-03-05, 3.19 and 4.9; by 2027-03-06, 3.20 and 4.10; and by 2027-03-29, 3.21.
   Re-check MCP and A2A versions, managed memory and agent services, EU AI Act guidance
   and standards, and any `(not verified)` cells in the cloud mapping.
 - [x] **Refresh 5.1 Numbers with Phase 3 figures:** tool-definition token costs, agent and multi-agent
@@ -141,6 +141,9 @@ plain, inconsistent in layout and rendered differently by every viewer.
 - [ ] **Printable PDF** of the primer pages.
 - [ ] **Translations,** once the structure is stable.
 - [ ] **Author review of 3.19 Agent harness and 4.9 Design a software factory** (added 2026-12-05 as drafts). *Check:* status moves to review.
+- [x] **3.21 Agent identity and authorisation,** with Lab 3.21, and MCP against its alternatives in 3.10.
+  *Done 2026-12-29* as drafts.
+- [ ] **Author review of 3.21 and the new 3.10 comparison.** *Check:* 3.21 moves to review.
 - [ ] **Lab 3.19:** ablate one harness component at a time (forced verification, locked tests, progress file) on a toy task suite, with the model fixed.
 - [ ] **Pattern catalogue follow-ups** (research: `research/Pattern catalogue research (2026-12-06).md`).
   *Done 2026-12-06:* 5.7 Pattern catalogue (draft), then every follow-up:

@@ -327,7 +327,7 @@ CLOUD_GROUPS = {
     "Cost, capacity and model access": ["2.1", "2.7", "3.1", "3.7", "3.13", "3.14"],
     "Retrieval and knowledge": ["2.3", "3.4", "3.5", "3.6", "3.20"],
     "Agents, context and memory": ["2.5", "3.3", "3.9", "3.10", "3.11", "3.19"],
-    "Safety, security and quality": ["3.2", "3.12", "3.15", "3.16", "3.17"],
+    "Safety, security and quality": ["3.2", "3.12", "3.15", "3.16", "3.17", "3.21"],
     "Serving and adaptation": ["2.6", "3.8", "3.18"],
 }
 

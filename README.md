@@ -52,7 +52,7 @@ What is different from the original, and from a blog post:
 | Preparing for an interview or design review | The [method](docs/1-method/1-method.md), two [solved designs](#ai-system-design-questions-with-solutions), then the [practice questions](docs/4-solved-designs/4.8-unsolved-questions.md); pace yourself with the [study guide](#study-guide) |
 | Building a system now | The [component](#index-of-ai-system-design-topics) you need and its deep dive, the [numbers](docs/5-appendix/5.1-numbers.md) and the [cloud mapping](docs/5-appendix/5.2-cloud-mapping.md) |
 | Looking for a pattern (RAG, agents, guardrails…) | The [pattern catalogue](docs/5-appendix/5.7-pattern-catalogue.md): start from the problem, find the pattern and the section that teaches it |
-| Reviewing risk or security | [2.4 Capability vs security](docs/2-trade-offs/2.4-capability-vs-security.md), [3.2](docs/3-components/3.2-input-guardrails.md), [3.12](docs/3-components/3.12-output-guardrails.md), [3.17](docs/3-components/3.17-security.md) and the [governance crosswalk](docs/5-appendix/5.4-governance-crosswalk.md) |
+| Reviewing risk or security | [2.4 Capability vs security](docs/2-trade-offs/2.4-capability-vs-security.md), [3.2](docs/3-components/3.2-input-guardrails.md), [3.12](docs/3-components/3.12-output-guardrails.md), [3.17](docs/3-components/3.17-security.md), [3.21](docs/3-components/3.21-agent-identity-and-authorisation.md) and the [governance crosswalk](docs/5-appendix/5.4-governance-crosswalk.md) |
 
 ## Index of AI system design topics
 
@@ -107,6 +107,7 @@ What is different from the original, and from a blog post:
 - [3.18 Model adaptation](docs/3-components/3.18-model-adaptation.md) `S` · [deep dive](docs/deep-dives/3.18-model-adaptation.md)
 - [3.19 Agent harness](docs/3-components/3.19-agent-harness.md) `F` · [deep dive](docs/deep-dives/3.19-agent-harness.md)
 - [3.20 Retrieval over graphs and structured data](docs/3-components/3.20-graph-and-structured-retrieval.md) `F` · [deep dive](docs/deep-dives/3.20-graph-and-structured-retrieval.md)
+- [3.21 Agent identity and authorisation](docs/3-components/3.21-agent-identity-and-authorisation.md) `S/F` · [deep dive](docs/deep-dives/3.21-agent-identity-and-authorisation.md)
 
 **Part 4: Solved designs**
 
@@ -208,7 +209,7 @@ library only, with the prediction written down before the run and an honest note
 How to run them (`pip install -r labs/requirements.txt`) and how to add one: [labs/README.md](labs/README.md).
 
 <details>
-<summary>All 34 labs</summary>
+<summary>All 35 labs</summary>
 
 | Lab | Question |
 |---|---|
@@ -239,6 +240,7 @@ How to run them (`pip install -r labs/requirements.txt`) and how to add one: [la
 | [3.17](labs/3.17-security/README.md) | Pin your tools, and see what pinning can't see |
 | [3.18](labs/3.18-model-adaptation/README.md) | What LoRA trains, and when a fine-tune pays for itself |
 | [3.20](labs/3.20-graph-and-structured-retrieval/README.md) | When does a graph beat plain retrieval? |
+| [3.21](labs/3.21-agent-identity-and-authorisation/README.md) | What can a hijacked agent reach with each kind of credential? |
 | [4.1](labs/4.1-inference-api/README.md) | How many accelerators does a self-hosted inference API need? |
 | [4.2](labs/4.2-enterprise-rag/README.md) | Where the money goes in an enterprise RAG assistant |
 | [4.4](labs/4.4-document-review/README.md) | What 98% recall costs in lawyer time |
@@ -280,7 +282,7 @@ are recorded in [adr/](adr/). Work still to do is in [ROADMAP.md](ROADMAP.md).
 | Part 0: Orientation | 4 | 0 | 4 |
 | Part 1: Method | 1 | 0 | 1 |
 | Part 2: Trade-offs | 7 | 0 | 7 |
-| Part 3: Components, in request order | 20 | 2 | 18 |
+| Part 3: Components, in request order | 21 | 3 | 18 |
 | Part 4: Solved designs | 10 | 2 | 8 |
 | Part 5: Appendix | 7 | 1 | 6 |
 <!-- status:end -->

@@ -21,7 +21,8 @@ frontier that must be dated and rewritten on a schedule. The hard part is stayin
   draft (2026-12-06), with the research behind it in `research/`; then 3.20 Retrieval over graphs and
   structured data and 4.10 Design a text-to-SQL analytics assistant (drafts, with Labs 3.20 and 4.10), newer
   retrieval and agent patterns in the 3.4, 3.6, 2.3, 3.9 and 3.10 deep dives, and reproducible labs (pinned
-  dependencies, machine-independent charts). 32 claims now open.
+  dependencies, machine-independent charts). 32 claims open at that point. 3.21 Agent identity and
+  authorisation (draft, with Lab 3.21) and MCP against its alternatives in 3.10 added 2026-12-29. 34 claims now open.
 
 ## Definition of done for a section
 
@@ -101,6 +102,7 @@ last. Each section followed the definition of done above.
 - [x] **3.11** Agent memory — published (1 open item)
 - [ ] **3.19** Agent harness — draft, added 2026-12-05 (2 open items)
 - [ ] **3.20** Retrieval over graphs and structured data — draft, added 2026-12-06, with Lab 3.20 (4 open items)
+- [ ] **3.21** Agent identity and authorisation — draft, added 2026-12-29, with Lab 3.21 (2 open items)
 - [x] **3.16** Observability — published (1 open item)
 - [x] **4.4** Design a regulated document-review assistant — published (1 open item)
 - [x] **4.5** Design a customer-support agent — published (1 open item)
@@ -141,7 +143,7 @@ below has one of four kinds, which says what it takes to clear it:
 |---|---|---|---|
 | Second-hand | Known only from a blog, summary, search snippet, aggregator or vendor claim | Find and read the primary source | 14 |
 | Source not read | The primary source exists, but the relevant part hasn't been read in full | Read it | 9 |
-| Not researched | Nobody has looked yet, often a cloud-mapping cell or a newer development | Research it | 6 |
+| Not researched | Nobody has looked yet, often a cloud-mapping cell or a newer development | Research it | 8 |
 | Needs an expert | A judgement, such as how a regulation applies, that a source can't settle | Ask a qualified reviewer, such as legal or compliance | 3 |
 
 Sources read through automated tools can be misread; for legal, regulatory and high-stakes figures, a
@@ -187,6 +189,8 @@ or fewer rows name it.
 | AWS Bedrock Knowledge Bases: GraphRAG preview Dec 2024 and GA March 2025; structured data retrieval Dec 2024 | Second-hand | Dates from AWS What's New pages via search; the GA blog post didn't load. User-guide limits were read in full | 3.20 |
 | Release status of Fabric data agent NL2SQL (GA), AlloyDB AI natural language (preview) and the Conversational Analytics API | Second-hand | From search results over first-party docs; product names and status change fast | 3.20, 4.10 |
 | HippoRAG: up to 20% better multi-hop retrieval; one step 10–30× cheaper and 6–13× faster than iterative retrieval | Second-hand | From the abstract via search (an earlier version said 10–20×); read the paper | 3.20 |
+| OpenAI has no agent identity product; Azure API Management policies on tool arguments | Not researched | Only OpenAI's MCP guide was read; the API Management policy reference was not checked | 3.21 |
+| Release status of agent identity services (Entra Agent ID, AgentCore Identity, Google Agent Identity) and of the ID-JAG, transaction-token and workload-grant drafts | Not researched | Pages read 2026-12-29, but general-availability status was not established for each feature; drafts change often | 3.21 |
 | CodeAct "up to 20% more tasks across 17 models" and venue; Anthropic's code execution with MCP (loads tools on demand, filters in the sandbox) | Second-hand | CodeAct abstract via search; Anthropic post via search excerpts only. Its token-saving figures were deliberately not used | 3.9 |
 | Multi-query with fusion ("RAG-Fusion"): recall gains, disputed answer gains | Source not read | The original write-up wasn't found; described from later papers via search | 3.4 |
 

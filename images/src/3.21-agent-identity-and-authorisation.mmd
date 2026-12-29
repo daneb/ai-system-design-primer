@@ -1,0 +1,12 @@
+%% alt: A user signs in and gives an agent a task. The agent sends the user's token and its own identity to a token service, which decides whether this agent may act for this user. It returns a short-lived token for one system with few scopes, or refuses and the task stops. A gateway then checks each call and its arguments. Allowed calls go to the tool server, irreversible ones wait for the user to approve or refuse, and denied or refused ones are blocked. The tool server gets its own token to call a downstream API and never forwards the one it received.
+flowchart TB
+  U[User signs in<br/>and gives a task]:::human --> A[Agent]:::model
+  A -->|user's token +<br/>agent's identity| X{Token service:<br/>may this agent act<br/>for this user?}:::control
+  X -->|no| N[Task stops]:::control
+  X -->|token for one system,<br/>few scopes, minutes| G{Gateway: check<br/>call and arguments}:::control
+  G -->|denied| B[Blocked<br/>and logged]:::control
+  G -->|irreversible| H{User approves?}:::human
+  G -->|allowed| T[Tool server]:::tool
+  H -->|yes| T
+  H -->|no| B
+  T -->|a new token,<br/>never the same one| D[Downstream API]:::tool
