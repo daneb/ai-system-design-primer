@@ -820,6 +820,36 @@
   margin: 0.6rem 0 0;
 }
 
+/* ---- Lab code --------------------------------------------------------------------------------- */
+
+.md-typeset details.asdp-code {
+  margin: 0.8rem 0;
+  font-size: inherit;
+  border: 1px solid var(--asdp-rule);
+  border-left: 3px solid var(--asdp-green);
+  border-radius: 0.45rem;
+  background: var(--asdp-card-bg);
+  box-shadow: none;
+}
+.md-typeset details.asdp-code > summary {
+  cursor: pointer;
+  padding: 0.55rem 2.2rem 0.55rem 0.9rem;
+  background: transparent;
+  border-radius: 0.45rem;
+}
+.md-typeset details.asdp-code > summary::before {
+  display: none;
+}
+.md-typeset details.asdp-code > summary::after {
+  top: 0.6rem;
+  color: var(--asdp-green);
+}
+.asdp-code__lines {
+  margin-left: 0.4rem;
+  font-size: 0.7rem;
+  color: var(--asdp-muted);
+}
+
 /* ---- Small screens --------------------------------------------------------------------------- */
 
 @media screen and (max-width: 44.984375em) {
